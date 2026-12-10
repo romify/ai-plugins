@@ -1,0 +1,45 @@
+{
+  "name": "romify-ai-plugins",
+  "version": "0.1.8",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:chatgpt-hosted": "node scripts/build-chatgpt.mjs",
+    "validate": "node scripts/validate.mjs",
+    "validate:submission": "node scripts/validate-submission.mjs",
+    "smoke:mcp": "node scripts/smoke-mcp.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "eval:triggers": "node scripts/eval-triggers.mjs",
+    "deploy:active": "node scripts/deploy.mjs active",
+    "deploy:openai": "node scripts/deploy.mjs openai",
+    "deploy:claude": "node scripts/deploy.mjs claude",
+    "deploy:github-copilot": "node scripts/deploy.mjs github-copilot",
+    "deploy:copilot-m365": "node scripts/deploy.mjs copilot-m365",
+    "deploy:gemini-app": "node scripts/deploy.mjs gemini-app",
+    "deploy:gemini-enterprise": "node scripts/deploy.mjs gemini-enterprise",
+    "deploy:gemini-cli": "node scripts/deploy.mjs gemini-cli",
+    "test:openai": "node scripts/test-target.mjs openai",
+    "test:claude": "node scripts/test-target.mjs claude",
+    "test:github-copilot": "node scripts/test-target.mjs github-copilot",
+    "test:copilot-m365": "node scripts/test-target.mjs copilot-m365",
+    "test:gemini-app": "node scripts/test-target.mjs gemini-app",
+    "test:gemini-enterprise": "node scripts/test-target.mjs gemini-enterprise",
+    "test:gemini-cli": "node scripts/test-target.mjs gemini-cli"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "ajv": "^8.17.1",
+    "ajv-draft-04": "^1.0.0",
+    "ajv-formats": "^3.0.1",
+    "fflate": "^0.8.2",
+    "image-size": "^2.3.0",
+    "markdown-it": "^15.0.3",
+    "pngjs": "^7.0.0",
+    "yaml": "^2.9.1"
+  }
+}

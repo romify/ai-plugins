@@ -1,0 +1,21 @@
+# Romify MCP
+
+Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, and prepare follow-up emails. Each person signs in with their own Romify account. Nothing changes without your approval.
+
+The plugin connects only to Romify at hub.romify.io. Sign in with your own Romify account. What you can see and do depends on your rights. Your assistant and Romify exchange event names, contact details, and lead form answers as needed to help with your request. You approve changes before they go through.
+
+[Get help with Romify](https://help.romify.io/).
+
+## Try asking
+
+- What can Romify do for my events?
+- Set up Romify for my next trade show
+- Show my latest leads and send them to my CRM or marketing automation
+
+## Install in Claude Code
+
+`/plugin install romify --marketplace romify/ai-plugins`
+
+## License
+
+The plugin files are licensed under Apache 2.0. Using the Romify service requires a Romify account and is governed by your organization's Romify agreement and the Romify End User License Agreement. The Romify name and logo are not licensed.

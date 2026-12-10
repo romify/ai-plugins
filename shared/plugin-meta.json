@@ -1,0 +1,16 @@
+{
+  "author": "Romify",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/romify/ai-plugins",
+  "openaiShort": "Capture and follow up leads",
+  "short": "Capture, qualify and follow up with event leads in Romify, and sync them to Salesforce or HubSpot.",
+  "long": "Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, and prepare follow-up emails. Each person signs in with their own Romify account. Nothing changes without your approval.",
+  "support": "https://help.romify.io/",
+  "privacyPath": "/legal/PrivacyPolicy.txt",
+  "termsPath": "/legal/TermsOfService.txt",
+  "prompts": [
+    ["What Romify can do", "What can Romify do for my events?"],
+    ["Trade show setup", "Set up Romify for my next trade show"],
+    ["Review and send leads", "Show my latest leads and send them to my CRM or marketing automation"]
+  ]
+}

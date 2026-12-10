@@ -1,0 +1,15 @@
+{
+  "name": "romify-claude",
+  "owner": {
+    "name": "Romify"
+  },
+  "plugins": [
+    {
+      "name": "romify",
+      "description": "Capture, qualify and follow up with event leads in Romify, and sync them to Salesforce or HubSpot.",
+      "version": "0.1.8",
+      "source": "./dist/claude",
+      "displayName": "Romify MCP"
+    }
+  ]
+}

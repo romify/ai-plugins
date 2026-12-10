@@ -1,0 +1,1 @@
+If Claude offers a live dashboard or data artifact, use it. Back every number, chart and table with live Romify queries and recompute when pickers or filters change. Query as the viewer and tell them the dashboard uses their own Romify access. Don't embed credentials, raw captures or the author's cached results. Otherwise use the snapshot instructions.

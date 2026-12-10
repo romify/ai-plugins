@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "principal": "romify_get_principal",
+    "guide": "romify_get_system_instructions",
+    "finder": "romify_tool_map",
+    "onboarding": "romify_setup_workspace",
+    "reset": "romify_apiv2_reset_setup"
+  },
+  "skills": [
+    {
+      "name": "romify",
+      "description": "Use for general Romify or Romify Hub questions: what can it do, how do I sign in, why do I lack access, or how do I review a change?",
+      "routes": {"Getting started and reviewing changes":"start","What Romify does":"product-model","Understanding a result":"response-envelopes","Signing in or checking access":"authentication","Finding other tasks":"index"}
+    },
+    {
+      "name": "romify-onboarding",
+      "description": "Use when setting up Romify for the first time, finishing an incomplete setup, or asking to start Romify setup over.",
+      "routes": {"Starting or redoing setup":"onboarding"}
+    },
+    {
+      "name": "romify-events",
+      "description": "Use for Romify booth or trade show setup: create events, check readiness, test or train, go live, edit a lead form or qualifying questions, or upload attendee, guest or account lists. Not completed-event lists, results, or dashboards.",
+      "routes": {"Event planning, readiness, testing, training or going live":"events","Lead forms and qualifying questions":"flows-and-questions","Importing attendee, guest or account lists":"reference-lists","Assigning a guest list or using list answers":"guest-lists-and-list-answers"}
+    },
+    {
+      "name": "romify-leads",
+      "description": "Use to review individual Romify leads or scans, count hot leads, review leads before sending them, export leads to Excel, or write, personalize, test or troubleshoot follow-up email. Not event results, lead-source charts or dashboards.",
+      "routes": {"Scans and lead review":"captures-and-leads","Searching, counting and exporting leads":"read-recipes","Writing or editing follow-up email":"follow-up-email-templates","Testing or troubleshooting follow-up email":"follow-up-email-testing","Personalizing a message":"magic-words"}
+    },
+    {
+      "name": "romify-crm",
+      "description": "Use to connect Salesforce or HubSpot to Romify, set up a campaign, choose where answers go or fill in values automatically, check whether leads arrived, fix failed sends, or send leads to Zapier or another system (webhook).",
+      "routes": {"Connecting a sales system":"crm-connections","Salesforce campaigns and setup checks":"salesforce","HubSpot setup checks":"hubspot","Choosing where answers go or filling in values automatically":"mappings-and-defaults","Checking whether leads arrived or fixing failed sends":"crm-sync-verification","Sending leads automatically to Zapier or another system":"webhooks"}
+    },
+    {
+      "name": "romify-team-and-account",
+      "description": "Use to invite booth staff or teammates to Romify, change their rights or remove access, check scans left, buy more scans, manage automatic purchases, find receipts or invoices, or update Romify billing or a payment card.",
+      "routes": {"Inviting teammates or changing their rights":"users-and-invitations","Scans left, purchases, licenses, receipts and billing":"licensing","Checking account access":"authentication"}
+    },
+    {
+      "name": "romify-dashboard-summary",
+      "description": "Use for Romify dashboards or aggregate results across events: latest shows, last N shows, completed events in a period, or where our leads came from across shows. Also use for summaries of three or more named events. Not individual leads or exports.",
+      "routes": {"Finding events":"events","Reading show activity and lead profiles":"captures-and-leads","Finding matching events and read actions":"read-recipes","Reading complete results":"response-envelopes"}
+    },
+    {
+      "name": "romify-dashboard-event",
+      "description": "Use for a dashboard or results breakdown for one Romify event: dashboard for Dreamforce, how a named show or the last show went, or a show's lead breakdown by industry or country. Not event setup, readiness or individual leads.",
+      "routes": {"Finding events":"events","Reading show activity and lead profiles":"captures-and-leads","Finding matching events and read actions":"read-recipes","Reading complete results":"response-envelopes"}
+    },
+    {
+      "name": "romify-dashboard-compare",
+      "description": "Use for Romify head-to-head show results: compare two events, A vs B, or this year's show against last year's. Also use for incomplete requests like Compare Slush: look up the named show, then clarify. For three or more, offer a summary.",
+      "routes": {"Finding events":"events","Reading show activity and lead profiles":"captures-and-leads","Finding matching events and read actions":"read-recipes","Reading complete results":"response-envelopes"}
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "romify",
+  "version": "0.1.8",
+  "description": "Capture, qualify and follow up with event leads in Romify, and sync them to Salesforce or HubSpot.",
+  "author": {
+    "name": "Romify",
+    "url": "https://hub.romify.io"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://hub.romify.io",
+  "repository": "https://github.com/romify/ai-plugins",
+  "interface": {
+    "displayName": "Romify MCP",
+    "shortDescription": "Capture and follow up leads",
+    "longDescription": "Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, and prepare follow-up emails. Each person signs in with their own Romify account. Nothing changes without your approval.",
+    "developerName": "Romify",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://romify.io/",
+    "supportURL": "https://help.romify.io/",
+    "privacyPolicyURL": "https://hub.romify.io/legal/PrivacyPolicy.txt",
+    "defaultPrompt": [
+      "What can Romify do for my events?",
+      "Set up Romify for my next trade show",
+      "Show my latest leads and send them to my CRM or marketing automation"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

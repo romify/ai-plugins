@@ -1,0 +1,17 @@
+{
+  "schemas": {
+    "portable-plugin": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "portable-mcp": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+    "m365-action": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "m365-agent": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.6/schema.json",
+    "m365-app": "https://developer.microsoft.com/json-schemas/teams/v1.23/MicrosoftTeams.schema.json"
+  },
+  "geminiAppRedirectOrigins": [
+    "https://oauth-redirect.googleusercontent.com",
+    "https://oauth-redirect-sandbox.googleusercontent.com",
+    "https://oauth-redirect-test.googleusercontent.com"
+  ],
+  "geminiEnterpriseRedirect": "https://vertexaisearch.cloud.google.com/oauth-redirect",
+  "m365Redirect": "https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect",
+  "svgNamespace": "http://www.w3.org/2000/svg"
+}

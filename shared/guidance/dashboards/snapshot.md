@@ -1,0 +1,1 @@
+Use native charts or visual output if offered; otherwise use a self-contained HTML dashboard or the client's canvas, with aggregate data only. Label it a snapshot, give the time the data was read, and offer to refresh it or change the selection.

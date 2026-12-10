@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "romify": {
+      "type": "http",
+      "url": "https://hub.romify.io/mcp"
+    }
+  }
+}

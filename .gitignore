@@ -1,0 +1,8 @@
+node_modules/
+dist/*
+!dist/claude/
+!dist/openai-codex/
+.env
+.env.*
+!.env.example
+.github/plugin/marketplace.json
