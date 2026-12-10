@@ -10,23 +10,48 @@ To answer your request, your assistant and Romify may exchange event names, cont
 
 ## Install Romify in your AI assistant
 
+You don't need to clone the repository or build anything. Choose the app you already use:
+
 | Where you work | How to get Romify |
 | --- | --- |
-| [Claude web, Cowork, or Claude Code](#claude) | Install from the Romify GitHub marketplace. |
-| [ChatGPT desktop, ChatGPT web, or Codex](#chatgpt-and-codex) | Use the desktop marketplace, or ask your ChatGPT web workspace admin for access. |
-| [Gemini CLI](#gemini-cli) | Install the extension from a local build or an extension ZIP. |
+| [Claude desktop / Cowork or Claude on the web](#claude-desktop-cowork-and-web) | Add the Romify marketplace and install it in Claude. |
+| [ChatGPT desktop / Codex](#chatgpt-desktop-and-codex) | Install from your workspace's **Plugins** tab when Romify is available. |
+| [ChatGPT web](#chatgpt-web) | Install the version your workspace admin has made available for the web. |
+| [Gemini CLI](#gemini-cli) | Download and install the ready-to-use ZIP. This extension doesn't install in the Gemini desktop or web app. |
 
 After connecting, start a new conversation and ask **“Who am I connected as in Romify?”** and **“List my events.”** Check that the company and events are yours. If you have an older `romify-dev` or `romify-test` installation, replace it with **Romify MCP** and reconnect.
 
 The checked-in marketplace packages currently point to a development Hub. For live events, use a Romify package or connector that your admin has configured for production.
 
-### Claude
-
-**Claude web or Cowork**
+### Claude desktop, Cowork, and web
 
 1. Open **Customize → Plugins → Add marketplace**. Enter `https://github.com/romify/ai-plugins` and select **Sync**.
 2. Select **Romify MCP → Install**. If the plugin isn't available on a managed plan, ask your workspace admin to enable it.
 3. Open the installed plugin's **Connectors** section and sign in to Romify.
+
+### ChatGPT desktop and Codex
+
+1. In the ChatGPT desktop app, switch to the workspace that provides Romify and open **Plugins**.
+2. Select your workspace's tab, search for **Romify MCP**, open it, and select **+** to install it.
+3. Sign in to Romify when prompted and start a new chat. You can use the installed plugin in Codex in the same app.
+
+If Romify isn't listed, ask your workspace admin to [import the Romify marketplace](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github) and make the plugin available to you. If you're setting up your own marketplace without an admin, see [Terminal installs](#terminal-installs).
+
+### ChatGPT web
+
+Open **Plugins** in your workspace and install **Romify MCP** if your admin has made a web-compatible version available. In a new conversation, select **Romify MCP** with `@` and sign in when prompted. A plugin marked **Desktop only** won't run on the web. If Romify isn't listed, ask your admin about the [private hosted setup](#private-hosted-chatgpt-development-workspace).
+
+### Gemini CLI
+
+This is a Terminal install, but you don't need to build the plugin. The prebuilt ZIP connects to the configured development Hub.
+
+1. [Download the Gemini CLI extension ZIP](dist/archives/romify-gemini-cli.zip?raw=1) and extract it.
+2. In Terminal, run `gemini extensions install "/path/to/extracted/folder"`, replacing the path with the folder that contains `gemini-extension.json`.
+3. Start a new `gemini` session, run `/mcp auth romify`, and complete Romify sign-in in your browser. Run `/mcp list` to check that `romify` is connected.
+
+### Terminal installs
+
+These commands install the prebuilt packages. Use them if you already use Claude Code or Codex CLI, or to add the marketplace yourself before using the ChatGPT desktop app.
 
 **Claude Code**
 
@@ -39,12 +64,7 @@ The checked-in marketplace packages currently point to a development Hub. For li
 
 2. Start a new Claude Code session. Run `/mcp`, select **Romify**, and sign in.
 
-### ChatGPT and Codex
-
-**ChatGPT Mac app**
-
-1. In Terminal, run `codex plugin marketplace add romify/ai-plugins` using the Codex CLI. If you already added the marketplace, skip this step.
-2. Restart the app, then open **Plugins → Romify MCP**. Select the **Romify MCP** plugin, install it, and sign in to the bundled Romify connection.
+**ChatGPT desktop without a workspace marketplace:** In Terminal, run `codex plugin marketplace add romify/ai-plugins` once using the Codex CLI. Restart the desktop app, open **Plugins**, and install **Romify MCP** from the **Romify MCP** marketplace. Sign in to the bundled Romify connection when prompted.
 
 **Codex CLI**
 
@@ -57,14 +77,6 @@ The checked-in marketplace packages currently point to a development Hub. For li
    ```
 
 2. Finish sign-in in the browser, then start a new Codex session. This sign-in grants read access; changes require the appropriate additional permissions.
-
-**ChatGPT web:** The desktop marketplace isn't available on the web. In a workspace where an admin has already enabled Romify, start a new conversation and select **Romify MCP** with `@`. Complete Romify sign-in if prompted. Workspace admins can follow the [private hosted setup](#private-hosted-chatgpt-development-workspace).
-
-### Gemini CLI
-
-1. If your admin gave you an extension ZIP, extract it and run `gemini extensions install /path/to/extension`, using the directory that contains `gemini-extension.json`. Otherwise, use the [Gemini CLI build and install steps](#build-and-test-the-gemini-cli-extension).
-2. Start a new `gemini` session and sign in to Gemini if prompted. Run `/mcp auth romify` and complete the separate Romify sign-in in your browser.
-3. Run `/mcp list` to confirm that `romify` is connected.
 
 ## Build and validate
 
@@ -81,7 +93,7 @@ npm test
 
 All client packages use one stable plugin and connection ID, `romify`, displayed as **Romify MCP**. The [Hub configuration](config/environments.json) selects the Hub for all builds. For a production release, follow the [production cutover](#releasing-to-the-directories).
 
-Packages and guides are in `dist/<target>/`; uploads are in `dist/archives/`. Both commands accept `--target <target>`. Builds update only the catalogs for selected targets. The Claude and OpenAI marketplace manifests and the package trees they reference (`dist/claude/` and `dist/openai-codex/`) are checked in so clients can install directly from GitHub without building. When changing shared metadata or skills, rebuild Claude and OpenAI and include the regenerated files in the same change. Archives, the portable public-submission package, the private hosted package, and the other targets' generated output remain ignored. See [schema provenance](schemas/README.md). Build and validation use no network or accounts once Node dependencies are installed. Without `--offline`, validation also invokes the Claude validator if installed; the Microsoft native validator runs in its provisioning workflow. Codex, Copilot CLI and Gemini CLI smoke checks are separate from offline validation.
+Packages and guides are in `dist/<target>/`; archives are in `dist/archives/`. Build and validation accept `--target <target>`. The Claude and OpenAI marketplace manifests and their package trees (`dist/claude/` and `dist/openai-codex/`) are checked in for direct installs from GitHub. The Gemini CLI ZIP is also checked in so users can install without building. When changing shared metadata or skills, rebuild all three and include the regenerated files in the same change. Other archives and generated packages remain ignored. See [schema provenance](schemas/README.md). Build and validation use no network or accounts once Node dependencies are installed. Without `--offline`, validation also invokes the Claude validator if installed; the Microsoft native validator runs in its provisioning workflow. Codex, Copilot CLI and Gemini CLI smoke checks are separate from offline validation.
 
 ## Deploy and test individually
 
@@ -168,7 +180,7 @@ For development, use `gemini extensions link ./dist/gemini-cli` instead so rebui
 
 Follow the [Gemini CLI sign-in steps](#gemini-cli) after installing. The native test checks the enabled extension, Hub connection settings, and skills; it does not sign in for you.
 
-The build also creates `dist/archives/romify-gemini-cli.zip`. To install from the ZIP, extract it and pass the directory containing `gemini-extension.json` to `gemini extensions install`. For public distribution, build with the production Hub and use the extension ZIP as the asset in a dedicated extension release.
+For public distribution, build with the production Hub and use `dist/archives/romify-gemini-cli.zip` as the asset in a dedicated extension release.
 
 ### Install the local build in Codex
 

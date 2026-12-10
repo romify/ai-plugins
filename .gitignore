@@ -2,6 +2,9 @@ node_modules/
 dist/*
 !dist/claude/
 !dist/openai-codex/
+!dist/archives/
+dist/archives/*
+!dist/archives/romify-gemini-cli.zip
 .env
 .env.*
 !.env.example
