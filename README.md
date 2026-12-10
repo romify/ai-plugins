@@ -52,15 +52,13 @@ Google's [custom app setup](https://support.google.com/gemini/answer/17209137?hl
 
 ### Gemini CLI
 
-Install from the [published Gemini CLI branch](#publish-the-gemini-cli-branch) in Terminal. No separate download or build is needed. The extension connects to the configured development Hub.
+Install from this repository in Terminal. No separate download or build is needed. The extension connects to the configured development Hub.
 
-If you previously installed Romify from a ZIP or local folder, first run `gemini extensions uninstall romify` to switch it to the GitHub source.
+If you previously installed Romify from a ZIP, local folder, or the old `gemini-cli` branch, first run `gemini extensions uninstall romify` to replace that installation.
 
 ```sh
-gemini extensions install https://github.com/romify/ai-plugins --ref gemini-cli
+gemini extensions install https://github.com/romify/ai-plugins
 ```
-
-If Gemini reports a 404 for the GitHub release and asks whether to install via **git clone**, answer `y`. `gemini-cli` is a branch, not a release tag.
 
 Start a new `gemini` session, run `/mcp auth romify`, and complete Romify sign-in in your browser. Run `/mcp list` to check that `romify` is connected. To update later, run `gemini extensions update romify`.
 
@@ -195,15 +193,7 @@ For development, use `gemini extensions link ./dist/gemini-cli` instead so rebui
 
 Follow the [Gemini CLI sign-in steps](#gemini-cli) after installing. The native test checks the enabled extension, Hub connection settings, and skills; it does not sign in for you.
 
-#### Publish the Gemini CLI branch
-
-Gemini CLI expects `gemini-extension.json` at the root of the Git ref it installs from. GitHub folder URLs such as `.../tree/main/dist/gemini-cli` aren't install sources. After committing the rebuilt extension, publish just that directory as the `gemini-cli` branch:
-
-```sh
-git subtree push --prefix=dist/gemini-cli origin gemini-cli
-```
-
-Run this again after changes to the extension to update the branch. It publishes whichever Hub is in the committed package; use a production build before distributing the extension to users who need live event data.
+The build also updates the root Gemini manifest and skills for direct GitHub installs from `main`. Commit them together with the regenerated `dist/gemini-cli/` package. Use a production build before distributing the extension to people who need live event data.
 
 ### Install the local build in Codex
 

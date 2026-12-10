@@ -261,13 +261,22 @@ async function validateTarget(config, target) {
       checkCopy(readme.slice(readme.indexOf('\n')).replace(/https?:\/\/[^\s)]+/g, ''), 'Claude README');
       break;
     }
-    case 'gemini-cli':
-      checkIdentity(manifest('gemini-extension.json', schemas.geminiCli));
-      checkServers(manifests.get('gemini-extension.json'), config, 'httpUrl');
+    case 'gemini-cli': {
+      const extension = manifest('gemini-extension.json', schemas.geminiCli);
+      checkIdentity(extension);
+      checkServers(extension, config, 'httpUrl');
       checkSkills();
       checkStarterExamples('README.md');
       checkCopy(packageFiles.get('GEMINI.md').toString(), 'Gemini context');
+      assert.deepEqual(await readJson(join(root, 'gemini-extension.json')), {
+        ...extension, contextFileName: `dist/${target}/${extension.contextFileName}`,
+      }, 'GitHub Gemini extension manifest differs from the local package');
+      for (const { name } of guidance.skills) {
+        const path = `skills/${name}/SKILL.md`;
+        assert(packageFiles.get(path).equals(await readFile(join(root, path))), `GitHub Gemini skill differs: ${name}`);
+      }
       break;
+    }
     case 'copilot-m365': {
       const app = manifests.get('manifest.json');
       assert.equal(app.id, '${{TEAMS_APP_ID}}', 'App ID must be assigned during tenant provisioning');

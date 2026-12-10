@@ -4,7 +4,7 @@ Set up events and lead forms, review leads after a show, send leads to Salesforc
 
 ## Install and connect
 
-Run `gemini extensions install https://github.com/romify/ai-plugins --ref gemini-cli`. From a checkout that contains this directory, you can also run `gemini extensions install ./dist/gemini-cli` from the repository root. Open a new Gemini CLI session, run `/mcp auth romify`, and sign in to Romify in the browser. Ask “Who am I connected as in Romify?” to check the connection.
+Run `gemini extensions install https://github.com/romify/ai-plugins`. From a checkout that contains this directory, you can also run `gemini extensions install ./dist/gemini-cli` from the repository root. Open a new Gemini CLI session, run `/mcp auth romify`, and sign in to Romify in the browser. Ask “Who am I connected as in Romify?” to check the connection.
 
 ## Try asking
 

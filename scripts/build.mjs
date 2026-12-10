@@ -211,7 +211,7 @@ function packageContents(target, config) {
           ...identity, contextFileName: 'GEMINI.md', mcpServers: { [name]: { httpUrl: mcp, oauth: { enabled: true } } },
         }),
         'GEMINI.md': `${instructions}\n`,
-        'README.md': `# ${displayName} for Gemini CLI\n\n${meta.long}\n\n## Install and connect\n\nRun \`gemini extensions install ${meta.repository} --ref gemini-cli\`. From a checkout that contains this directory, you can also run \`gemini extensions install ./dist/gemini-cli\` from the repository root. Open a new Gemini CLI session, run \`/mcp auth ${name}\`, and sign in to Romify in the browser. Ask “Who am I connected as in Romify?” to check the connection.\n${starterList}`,
+        'README.md': `# ${displayName} for Gemini CLI\n\n${meta.long}\n\n## Install and connect\n\nRun \`gemini extensions install ${meta.repository}\`. From a checkout that contains this directory, you can also run \`gemini extensions install ./dist/gemini-cli\` from the repository root. Open a new Gemini CLI session, run \`/mcp auth ${name}\`, and sign in to Romify in the browser. Ask “Who am I connected as in Romify?” to check the connection.\n${starterList}`,
       };
     case 'copilot-m365':
       return {
@@ -298,6 +298,16 @@ export async function build(config, selected = targets) {
     if (target === 'openai') {
       await Promise.all(Object.entries(codexFiles(files, config)).map(([path, contents]) =>
         write(join(root, catalogSource(target), path), contents)));
+    }
+    if (target === 'gemini-cli') {
+      // GitHub installs look for the manifest and skills at the repository root.
+      const manifest = JSON.parse(files['gemini-extension.json']);
+      const contextFileName = `dist/${target}/${manifest.contextFileName}`;
+      await Promise.all([
+        write(join(root, 'gemini-extension.json'), json({ ...manifest, contextFileName })),
+        ...Object.entries(files).filter(([path]) => path.startsWith('skills/'))
+          .map(([path, contents]) => write(join(root, path), contents)),
+      ]);
     }
     if (Object.hasOwn(catalogs, target)) await catalog(target, config);
     console.log(`Built ${config.name} for ${target}`);
