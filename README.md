@@ -17,7 +17,8 @@ You don't need to clone the repository or build anything. Choose the app you alr
 | [Claude desktop / Cowork or Claude on the web](#claude-desktop-cowork-and-web) | Add the Romify marketplace and install it in Claude. |
 | [ChatGPT desktop / Codex](#chatgpt-desktop-and-codex) | Install from your workspace's **Plugins** tab when Romify is available. |
 | [ChatGPT web](#chatgpt-web) | Install the version your workspace admin has made available for the web. |
-| [Gemini CLI](#gemini-cli) | Download and install the ready-to-use ZIP. This extension doesn't install in the Gemini desktop or web app. |
+| [Gemini on the web](#gemini-on-the-web) | Connect Romify directly from **Connected Apps** if your Google account supports custom apps. |
+| [Gemini CLI](#gemini-cli) | Install the prebuilt extension with both the Romify connection and skills. |
 
 After connecting, start a new conversation and ask **“Who am I connected as in Romify?”** and **“List my events.”** Check that the company and events are yours. If you have an older `romify-dev` or `romify-test` installation, replace it with **Romify MCP** and reconnect.
 
@@ -40,6 +41,14 @@ If Romify isn't listed, ask your workspace admin to [import the Romify marketpla
 ### ChatGPT web
 
 Open **Plugins** in your workspace and install **Romify MCP** if your admin has made a web-compatible version available. In a new conversation, select **Romify MCP** with `@` and sign in when prompted. A plugin marked **Desktop only** won't run on the web. If Romify isn't listed, ask your admin about the [private hosted setup](#private-hosted-chatgpt-development-workspace).
+
+### Gemini on the web
+
+1. Open [Connected Apps in Gemini on the web](https://gemini.google.com/apps), then under **Custom apps** choose **Add a custom app**. You don't need to download or upload a ZIP.
+2. Enter your Romify Hub's connection URL. For this repository's development Hub, use `https://romify-dev-005-jaan.web.app/mcp`. Select **Next** and follow the Romify sign-in prompts.
+3. In a new Gemini chat, type `@`, select the Romify connection, and ask **“Who am I connected as in Romify?”** Then try **“List my events.”**
+
+Google's [custom app setup](https://support.google.com/gemini/answer/17209137?hl=en) currently requires an eligible personal Google account and is set up on the web, not in the Mac app. **Customize → Skills → Upload skill** doesn't connect to Romify. If you don't see **Custom apps**, use the prebuilt Gemini CLI extension below for the live connection and bundled skills.
 
 ### Gemini CLI
 
