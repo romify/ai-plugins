@@ -5,7 +5,7 @@ Romify helps trade show teams get ready for an event, capture and qualify leads 
 
 - **Before the show:** Set up the event, add booth staff, import a guest list, and build the lead form. In Romify, this form is called a **flow**: it determines which contact details staff collect and which questions they ask to qualify a lead.
 - **At the booth:** Staff use the Romify mobile app to scan badges or business cards and record answers. The assistant can help you check booth readiness and review the leads already captured; it doesn't do the scanning.
-- **After the show:** Review qualified leads and their answers, prepare follow-up emails, and send selected leads to Salesforce or HubSpot. Check which leads arrived and which still need attention, or use a dashboard to compare this show's results with another event.
+- **After the show:** Review qualified leads and their answers, prepare follow-up emails, and share leads with the systems your team uses. Send them directly to Salesforce or HubSpot, or connect other systems through webhooks or Romify’s REST interface. Check which deliveries still need attention, or use a dashboard to compare this show's results with another event.
 
 Connect with your own Romify account. Ask “Who am I connected as in Romify?” before working on an event, then try “List my events.” Your permissions determine what you can see or change. When you ask for a change, review what will happen and approve it before it goes through.
 
@@ -26,13 +26,15 @@ To answer your request, your assistant and Romify may exchange event names, cont
 | **Onboarding** | Guide you through first-time setup or pick up an unfinished setup. Starting over is a separate action that requires approval. | “Help me finish setting up Romify for my next show.” |
 | **Events** | Set up a show, build its lead form and qualifying questions, import a guest list, and check whether your booth is ready to go live. | “Is our Dreamforce booth ready for the show?” |
 | **Leads** | Review individual scans and qualifying answers, find hot leads, export to Excel, and prepare or test follow-up emails. | “Show me the qualified leads from our last show.” |
-| **CRM and delivery** | Set up Salesforce, HubSpot, or Zapier delivery, choose where answers go, and check or troubleshoot failed sends. | “Which leads from Dreamforce didn't reach HubSpot?” |
+| **CRM and delivery** | Set up direct delivery to Salesforce or HubSpot, or use webhooks for Zapier and other systems. Choose where answers go and troubleshoot failed sends. | “Which leads from Dreamforce didn't reach HubSpot?” |
 | **Team and account** | Manage booth staff and their access, check remaining scans, and find billing or purchase details. | “How many scans do we have left?” |
 | **Dashboard summary** | Summarize results across recent or selected shows, including event totals and aggregate lead breakdowns. | “Summarize our completed shows from the past six months.” |
 | **Event dashboard** | Break down one show's leads, captures, staff activity, and lead profiles. | “Show me a dashboard for Dreamforce.” |
 | **Event comparison** | Compare two shows side by side, including activity, leads, and differences in who you reached. | “Compare Dreamforce and SaaStr.” |
 
 The three [dashboard skills](#event-results-dashboards) read and summarize results without changing records or exposing individual lead contact details.
+
+For custom integrations, Romify can send leads to other systems through webhooks, and those systems can also retrieve leads through the Romify REST API.
 
 ### What the live tools do
 
