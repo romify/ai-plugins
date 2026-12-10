@@ -8,6 +8,64 @@ Connect with your own Romify account. Ask “Who am I connected as in Romify?”
 To answer your request, your assistant and Romify may exchange event names, contact details, and lead form answers. Only share details you're allowed to use. [Get help with Romify](https://help.romify.io/).
 <!-- event-team:end -->
 
+## Install Romify in your AI assistant
+
+| Where you work | How to get Romify |
+| --- | --- |
+| [Claude web, Cowork, or Claude Code](#claude) | Install from the Romify GitHub marketplace. |
+| [ChatGPT desktop, ChatGPT web, or Codex](#chatgpt-and-codex) | Use the desktop marketplace, or ask your ChatGPT web workspace admin for access. |
+| [Gemini CLI](#gemini-cli) | Install the extension from a local build or an extension ZIP. |
+
+After connecting, start a new conversation and ask **“Who am I connected as in Romify?”** and **“List my events.”** Check that the company and events are yours. If you have an older `romify-dev` or `romify-test` installation, replace it with **Romify MCP** and reconnect.
+
+The checked-in marketplace packages currently point to a development Hub. For live events, use a Romify package or connector that your admin has configured for production.
+
+### Claude
+
+**Claude web or Cowork**
+
+1. Open **Customize → Plugins → Add marketplace**. Enter `https://github.com/romify/ai-plugins` and select **Sync**.
+2. Select **Romify MCP → Install**. If the plugin isn't available on a managed plan, ask your workspace admin to enable it.
+3. Open the installed plugin's **Connectors** section and sign in to Romify.
+
+**Claude Code**
+
+1. Run these commands in Terminal:
+
+   ```sh
+   claude plugin marketplace add romify/ai-plugins
+   claude plugin install romify@romify-claude
+   ```
+
+2. Start a new Claude Code session. Run `/mcp`, select **Romify**, and sign in.
+
+### ChatGPT and Codex
+
+**ChatGPT Mac app**
+
+1. In Terminal, run `codex plugin marketplace add romify/ai-plugins` using the Codex CLI. If you already added the marketplace, skip this step.
+2. Restart the app, then open **Plugins → Romify MCP**. Select the **Romify MCP** plugin, install it, and sign in to the bundled Romify connection.
+
+**Codex CLI**
+
+1. Add the marketplace if you haven't already, then install the plugin and sign in:
+
+   ```sh
+   codex plugin marketplace add romify/ai-plugins
+   codex plugin add romify@romify-openai
+   codex mcp login romify --oauth-client-registration dcr --scopes romify:read
+   ```
+
+2. Finish sign-in in the browser, then start a new Codex session. This sign-in grants read access; changes require the appropriate additional permissions.
+
+**ChatGPT web:** The desktop marketplace isn't available on the web. In a workspace where an admin has already enabled Romify, start a new conversation and select **Romify MCP** with `@`. Complete Romify sign-in if prompted. Workspace admins can follow the [private hosted setup](#private-hosted-chatgpt-development-workspace).
+
+### Gemini CLI
+
+1. If your admin gave you an extension ZIP, extract it and run `gemini extensions install /path/to/extension`, using the directory that contains `gemini-extension.json`. Otherwise, use the [Gemini CLI build and install steps](#build-and-test-the-gemini-cli-extension).
+2. Start a new `gemini` session and sign in to Gemini if prompted. Run `/mcp auth romify` and complete the separate Romify sign-in in your browser.
+3. Run `/mcp list` to confirm that `romify` is connected.
+
 ## Build and validate
 
 The version in the package manifest drives plugin releases and the `metadata.version` in every generated skill. Rebuild the packages after bumping it.
@@ -21,19 +79,9 @@ npm run validate -- --offline
 npm test
 ```
 
-All client packages use one stable plugin and connection ID, `romify`, displayed as **Romify MCP**. The [Hub configuration](config/environments.json) defaults to the production Hub. For local development, set the Hub URL in your checkout and do not commit that override or the packages built from it.
+All client packages use one stable plugin and connection ID, `romify`, displayed as **Romify MCP**. The [Hub configuration](config/environments.json) selects the Hub for all builds. For a production release, follow the [production cutover](#releasing-to-the-directories).
 
 Packages and guides are in `dist/<target>/`; uploads are in `dist/archives/`. Both commands accept `--target <target>`. Builds update only the catalogs for selected targets. The Claude and OpenAI marketplace manifests and the package trees they reference (`dist/claude/` and `dist/openai-codex/`) are checked in so clients can install directly from GitHub without building. When changing shared metadata or skills, rebuild Claude and OpenAI and include the regenerated files in the same change. Archives, the portable public-submission package, the private hosted package, and the other targets' generated output remain ignored. See [schema provenance](schemas/README.md). Build and validation use no network or accounts once Node dependencies are installed. Without `--offline`, validation also invokes the Claude validator if installed; the Microsoft native validator runs in its provisioning workflow. Codex, Copilot CLI and Gemini CLI smoke checks are separate from offline validation.
-
-### Install from the GitHub marketplace
-
-- **Claude web or Cowork:** Open **Customize → Plugins → Add marketplace**, enter `https://github.com/romify/ai-plugins`, and choose **Sync**. Install **Romify MCP** and sign in under its bundled **Connectors** section. On managed plans, your workspace owner may need to enable it.
-- **Claude Code:** Run `claude plugin marketplace add romify/ai-plugins`, then `claude plugin install romify@romify-claude`. In a new session use `/mcp` to sign in.
-- **ChatGPT Mac app and Codex:** Run `codex plugin marketplace add romify/ai-plugins`. In the Mac app open **Plugins → Romify MCP → Romify MCP**, or run `codex plugin add romify@romify-openai` in Terminal. Sign in to the bundled connection. If you already registered the local checkout under the same marketplace name, you can keep using it; remove that registration first only if you want to switch to GitHub.
-
-ChatGPT on the web does not use the desktop catalog. Use the [private hosted workflow](#private-hosted-chatgpt-development-workspace) if you need the bundled skills in a web conversation.
-
-If you previously installed `romify-dev` or `romify-test`, replace that installation with `romify` and sign in to the bundled connection again.
 
 ## Deploy and test individually
 
@@ -97,21 +145,20 @@ different event, event count or time period.
   and one unrelated task (invite someone to Zoom). Check the selected skill,
   the first task topic and that mutations stop at the approval prompt. Romify supplies the questions, performs setup after the answers, and returns what the plugin should show: the event check, summary, and team training link. The plugin does not research or define the setup rules itself.
 
-| Target | First rollout | Local or console setup |
+### Local setup
+
+| Target | First rollout | Local setup |
 | --- | --- | --- |
 | `claude` | Active | Run `claude --plugin-dir dist/claude` and check `/mcp`, or use the generated repo marketplace. For Claude chat or Cowork, open **Customize → Plugins → Add → Upload plugin** and use the Claude ZIP, then connect Romify under **Connectors**. |
-| `openai` | Active | Deploy registers the local marketplace and installs the plugin with its connection in Codex. Follow the sign-in instructions below. ChatGPT desktop can browse the same catalog; test it separately. |
-| `copilot-m365` | Not yet deployed | Install WIQD and use `deploy:copilot-m365 -- --tenant <tenant-id> --confirm-access`. The source action has an unresolved vault reference. WIQD generates the DCR action registration, validates and provisions in the selected tenant, then emits a sideload ZIP. If needed, upload it in Teams under **Apps → Manage your apps → Upload a custom app** and try it in Copilot. See the compatibility report before provisioning. |
-| `github-copilot` | Not yet deployed | Sign in to Copilot, then run deployment with `--confirm-access`. In VS Code, add the delivered marketplace in agent plugin settings and enable Romify; the same catalog works in the Copilot CLI. |
-| `gemini-cli` | Available from this checkout | [Install and connect in Gemini CLI](#install-and-sign-in-to-romify-in-gemini-cli). |
-| `gemini-app` | Not yet deployed | Deployment prepares the listing, square placeholder, and registration checklist. Follow the generated guide in the Connected Apps console; the command does not register anything remotely. |
-| `gemini-enterprise` | Not yet deployed | Deployment prepares a connector settings file and admin guide. Follow the console instructions in the intended Cloud project. The documented custom MCP creation flow is console-only; the script does not change Cloud resources. |
+| `openai` | Active | Deploy registers the local marketplace and installs the plugin with its connection in Codex. See [local Codex setup](#install-the-local-build-in-codex). ChatGPT desktop can browse the same catalog; test it separately. |
+| `gemini-cli` | Available from this checkout | [Build and test the Gemini CLI extension](#build-and-test-the-gemini-cli-extension). |
 
-### Install and sign in to Romify in Gemini CLI
+### Build and test the Gemini CLI extension
 
 Use a current Gemini CLI with extension skills support. From this checkout:
 
 ```sh
+npm ci
 npm run build -- --target gemini-cli
 gemini extensions install ./dist/gemini-cli
 npm run test:gemini-cli -- --skip-live
@@ -119,11 +166,11 @@ npm run test:gemini-cli -- --skip-live
 
 For development, use `gemini extensions link ./dist/gemini-cli` instead so rebuilds take effect in new sessions. `npm run deploy:gemini-cli -- --confirm-access` builds and verifies the package, then links it for a development Hub or installs it for production.
 
-Open a new `gemini` session and sign in to Gemini if prompted. Run `/mcp auth romify` and complete the separate Romify sign-in in your browser. Use `/mcp list` to confirm `romify` is connected, then ask “Who am I connected as in Romify?” and “List my events.” The native test checks the enabled extension, Hub connection settings, and skills; it does not sign in for you.
+Follow the [Gemini CLI sign-in steps](#gemini-cli) after installing. The native test checks the enabled extension, Hub connection settings, and skills; it does not sign in for you.
 
 The build also creates `dist/archives/romify-gemini-cli.zip`. To install from the ZIP, extract it and pass the directory containing `gemini-extension.json` to `gemini extensions install`. For public distribution, build with the production Hub and use the extension ZIP as the asset in a dedicated extension release.
 
-### Install and sign in to Romify MCP in Codex
+### Install the local build in Codex
 
 From the checkout, run `npm run deploy:openai`, or if the marketplace is already registered, run `codex plugin add romify@romify-openai`. Then sign in to the **bundled** connection:
 
@@ -132,6 +179,8 @@ codex mcp login romify --oauth-client-registration dcr --scopes romify:read
 ```
 
 Approve sign-in in the browser, then start a fresh Codex session and ask “Who am I connected as in Romify?” No separately configured server is needed. To test changes, sign in again with the additional permissions required by the operation.
+
+If the marketplace is already registered for another source, keep using that source or remove its registration before switching to this checkout.
 
 The local marketplace uses `dist/openai-codex/`, a Codex-compatibility build generated from the same skills and metadata. Codex CLI 0.174.0 loaded the skills but not the bundled connection from the portable layout. The bundled connection uses OAuth discovery for the resource identifier; an explicit override can make Codex send it twice. The portable OpenAI submission package and ZIP remain separate; don't point the local marketplace at that upload folder.
 
@@ -174,10 +223,6 @@ Use an account on the configured Romify Hub. Use a Romify administrator for setu
 | --- | --- | --- |
 | ChatGPT / Codex | Sign in to Codex or ChatGPT and use an eligible workspace with custom plugins enabled. A ChatGPT workspace admin can publish to selected roles. | Use the [OpenAI submission portal workflow](https://developers.openai.com/plugins/deploy/submission) with an eligible publisher account, production endpoint, and verified listing. ChatGPT and Codex share the public directory. |
 | Claude | Use Claude Code or a Claude account with plugin upload enabled. Organization owners or admins control availability and connector policy. | Submit to Anthropic through the [Claude submission workflow](https://claude.com/docs/plugins/pre-submission-checklist) using only the production plugin folder, its license, and approved branding. |
-| Microsoft 365 Copilot | Sign in to the intended tenant with Copilot and custom app upload enabled; the tester needs tenant permission to provision and sideload. A Microsoft 365 admin approves tenant catalog submissions. | Use [Partner Center](https://learn.microsoft.com/en-us/plugins/package-plugin) for public certification. Tenant-only submission and approval use the tenant catalog and Microsoft 365 admin center. |
-| GitHub Copilot | Use a Copilot account or assigned seat whose policy permits plugins and marketplaces. Organization administrators manage policies and approved marketplace access. | Publish the production package and catalog in a [GitHub marketplace repository](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/create-and-share-plugin-marketplaces) and distribute its repository URL. |
-| Gemini app | Use a Google developer account with access to the listing in the Connected Apps console; testers need an eligible Gemini account. | Use the [Connected Apps platform](https://developers.google.com/connected-apps/mcp/oauth) console to register and submit the production listing for review. |
-| Gemini Enterprise | Use a Google Cloud project with a Gemini Enterprise app. The setup user needs Discovery Engine Editor; an Organization Policy Administrator must allow custom MCP data stores for that project. | This is customer-admin distribution, not a public directory. Provide the production guide and arrange dedicated client registration per customer. See [setup requirements](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server). |
 | Gemini CLI | Use a signed-in Gemini CLI account. Organization users need to follow their Gemini and extension policies. | Publish a production [Gemini CLI extension](https://geminicli.com/docs/extensions/) in a GitHub repository or release for installation and gallery discovery. |
 
 ### Developer authentication notes
