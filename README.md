@@ -60,6 +60,8 @@ If you previously installed Romify from a ZIP or local folder, first run `gemini
 gemini extensions install https://github.com/romify/ai-plugins --ref gemini-cli
 ```
 
+If Gemini reports a 404 for the GitHub release and asks whether to install via **git clone**, answer `y`. `gemini-cli` is a branch, not a release tag.
+
 Start a new `gemini` session, run `/mcp auth romify`, and complete Romify sign-in in your browser. Run `/mcp list` to check that `romify` is connected. To update later, run `gemini extensions update romify`.
 
 ### Terminal installs
