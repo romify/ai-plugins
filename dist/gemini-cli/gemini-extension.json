@@ -1,0 +1,14 @@
+{
+  "name": "romify",
+  "version": "0.1.8",
+  "description": "Romify MCP: Capture, qualify and follow up with event leads in Romify, and sync them to Salesforce or HubSpot.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "romify": {
+      "httpUrl": "https://romify-dev-005-jaan.web.app/mcp",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}

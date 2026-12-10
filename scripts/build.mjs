@@ -211,7 +211,7 @@ function packageContents(target, config) {
           ...identity, contextFileName: 'GEMINI.md', mcpServers: { [name]: { httpUrl: mcp, oauth: { enabled: true } } },
         }),
         'GEMINI.md': `${instructions}\n`,
-        'README.md': `# ${displayName} for Gemini CLI\n\n${meta.long}\n\n## Install and connect\n\nExtract the extension ZIP if you received one, then run \`gemini extensions install /path/to/extension\` with the directory containing \`gemini-extension.json\`. Open a new Gemini CLI session, run \`/mcp auth ${name}\`, and sign in to Romify in the browser. Ask “Who am I connected as in Romify?” to check the connection.\n${starterList}`,
+        'README.md': `# ${displayName} for Gemini CLI\n\n${meta.long}\n\n## Install and connect\n\nRun \`gemini extensions install ${meta.repository} --ref gemini-cli\`. From a checkout that contains this directory, you can also run \`gemini extensions install ./dist/gemini-cli\` from the repository root. Open a new Gemini CLI session, run \`/mcp auth ${name}\`, and sign in to Romify in the browser. Ask “Who am I connected as in Romify?” to check the connection.\n${starterList}`,
       };
     case 'copilot-m365':
       return {

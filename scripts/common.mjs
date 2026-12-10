@@ -17,7 +17,7 @@ export const [connection, platforms, meta, guidance, conversation, { version }, 
 ]);
 
 export const targets = ['openai', 'claude', 'github-copilot', 'copilot-m365', 'gemini-cli', 'gemini-app', 'gemini-enterprise'];
-export const archiveTargets = ['claude', 'openai', 'gemini-cli'];
+export const archiveTargets = ['claude', 'openai'];
 export const catalogs = {
   openai: '.agents/plugins/marketplace.json',
   claude: '.claude-plugin/marketplace.json',

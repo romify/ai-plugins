@@ -52,11 +52,15 @@ Google's [custom app setup](https://support.google.com/gemini/answer/17209137?hl
 
 ### Gemini CLI
 
-This is a Terminal install, but you don't need to build the plugin. The prebuilt ZIP connects to the configured development Hub.
+Install from the [published Gemini CLI branch](#publish-the-gemini-cli-branch) in Terminal. No separate download or build is needed. The extension connects to the configured development Hub.
 
-1. [Download the Gemini CLI extension ZIP](dist/archives/romify-gemini-cli.zip?raw=1) and extract it.
-2. In Terminal, run `gemini extensions install "/path/to/extracted/folder"`, replacing the path with the folder that contains `gemini-extension.json`.
-3. Start a new `gemini` session, run `/mcp auth romify`, and complete Romify sign-in in your browser. Run `/mcp list` to check that `romify` is connected.
+If you previously installed Romify from a ZIP or local folder, first run `gemini extensions uninstall romify` to switch it to the GitHub source.
+
+```sh
+gemini extensions install https://github.com/romify/ai-plugins --ref gemini-cli
+```
+
+Start a new `gemini` session, run `/mcp auth romify`, and complete Romify sign-in in your browser. Run `/mcp list` to check that `romify` is connected. To update later, run `gemini extensions update romify`.
 
 ### Terminal installs
 
@@ -102,7 +106,7 @@ npm test
 
 All client packages use one stable plugin and connection ID, `romify`, displayed as **Romify MCP**. The [Hub configuration](config/environments.json) selects the Hub for all builds. For a production release, follow the [production cutover](#releasing-to-the-directories).
 
-Packages and guides are in `dist/<target>/`; archives are in `dist/archives/`. Build and validation accept `--target <target>`. The Claude and OpenAI marketplace manifests and their package trees (`dist/claude/` and `dist/openai-codex/`) are checked in for direct installs from GitHub. The Gemini CLI ZIP is also checked in so users can install without building. When changing shared metadata or skills, rebuild all three and include the regenerated files in the same change. Other archives and generated packages remain ignored. See [schema provenance](schemas/README.md). Build and validation use no network or accounts once Node dependencies are installed. Without `--offline`, validation also invokes the Claude validator if installed; the Microsoft native validator runs in its provisioning workflow. Codex, Copilot CLI and Gemini CLI smoke checks are separate from offline validation.
+Packages and guides are in `dist/<target>/`; archives are in `dist/archives/`. Build and validation accept `--target <target>`. The Claude and OpenAI marketplace manifests and their package trees (`dist/claude/` and `dist/openai-codex/`), and the Gemini CLI extension (`dist/gemini-cli/`), are checked in. When changing shared metadata or skills, rebuild all three and include the regenerated files in the same change. Archives and other generated packages remain ignored. See [schema provenance](schemas/README.md). Build and validation use no network or accounts once Node dependencies are installed. Without `--offline`, validation also invokes the Claude validator if installed; the Microsoft native validator runs in its provisioning workflow. Codex, Copilot CLI and Gemini CLI smoke checks are separate from offline validation.
 
 ## Deploy and test individually
 
@@ -189,7 +193,15 @@ For development, use `gemini extensions link ./dist/gemini-cli` instead so rebui
 
 Follow the [Gemini CLI sign-in steps](#gemini-cli) after installing. The native test checks the enabled extension, Hub connection settings, and skills; it does not sign in for you.
 
-For public distribution, build with the production Hub and use `dist/archives/romify-gemini-cli.zip` as the asset in a dedicated extension release.
+#### Publish the Gemini CLI branch
+
+Gemini CLI expects `gemini-extension.json` at the root of the Git ref it installs from. GitHub folder URLs such as `.../tree/main/dist/gemini-cli` aren't install sources. After committing the rebuilt extension, publish just that directory as the `gemini-cli` branch:
+
+```sh
+git subtree push --prefix=dist/gemini-cli origin gemini-cli
+```
+
+Run this again after changes to the extension to update the branch. It publishes whichever Hub is in the committed package; use a production build before distributing the extension to users who need live event data.
 
 ### Install the local build in Codex
 
