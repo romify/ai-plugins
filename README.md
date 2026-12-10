@@ -1,15 +1,17 @@
 # Romify plugins
 
 <!-- event-team:start -->
+
 Romify helps trade show teams get ready for an event, capture and qualify leads at the booth, and follow up after the show. The Romify plugins let you work with your company's Romify records from your AI assistant: ask a question in plain language, check what needs attention, or prepare a change for review.
 
 - **Before the show:** Set up the event, add booth staff, import a guest list, and build the lead form. In Romify, this form is called a **flow**: it determines which contact details staff collect and which questions they ask to qualify a lead.
-- **At the booth:** Staff use the Romify mobile app to scan badges or business cards and record answers. Romify automatically enriches captured lead data and builds profiles for leads and their companies. Where available, company profiles include industry, employee count, and revenue, giving you more context for qualification and follow-up. The assistant can check booth readiness and review captured leads; it doesn't do the scanning or enrichment.
+- **At the booth:** Staff use the Romify mobile app to scan badges or business cards and record answers. Romify automatically enriches captured lead data and builds profiles for leads and their companies, giving you more context for qualification and follow-up. The assistant can check booth readiness and review captured leads; it doesn't do the scanning or enrichment.
 - **After the show:** Review qualified leads and their answers, prepare follow-up emails, and share leads with the systems your team uses. Send them directly to Salesforce or HubSpot, or connect other systems through webhooks or Romify’s REST interface. Check which deliveries still need attention, or use a dashboard to compare this show's results with another event.
 
 Connect with your own Romify account. Ask “Who am I connected as in Romify?” before working on an event, then try “List my events.” Your permissions determine what you can see or change. When you ask for a change, review what will happen and approve it before it goes through.
 
 To answer your request, your assistant and Romify may exchange event names, contact details, and lead form answers. Only share details you're allowed to use. [Get help with Romify](https://help.romify.io/).
+
 <!-- event-team:end -->
 
 ## How the skills and MCP tools work together
@@ -20,17 +22,17 @@ To answer your request, your assistant and Romify may exchange event names, cont
 
 ### The nine Romify skills
 
-| Skill | What it helps with | Try asking |
-| --- | --- | --- |
-| **Romify overview** | Check which account and company you're connected to, what you can do, and how to review a proposed change. | “Who am I connected as in Romify?” |
-| **Onboarding** | Guide you through first-time setup or pick up an unfinished setup. Starting over is a separate action that requires approval. | “Help me finish setting up Romify for my next show.” |
-| **Events** | Set up a show, build its lead form and qualifying questions, import a guest list, and check whether your booth is ready to go live. | “Is our Dreamforce booth ready for the show?” |
-| **Leads** | Review individual scans and qualifying answers, find hot leads, export to Excel, and prepare or test follow-up emails. | “Show me the qualified leads from our last show.” |
-| **CRM and delivery** | Set up direct delivery to Salesforce or HubSpot, or use webhooks for Zapier and other systems. Choose where answers go and troubleshoot failed sends. | “Which leads from Dreamforce didn't reach HubSpot?” |
-| **Team and account** | Manage booth staff and their access, check remaining scans, and find billing or purchase details. | “How many scans do we have left?” |
-| **Dashboard summary** | Summarize results across recent or selected shows, including event totals and aggregate lead breakdowns. | “Summarize our completed shows from the past six months.” |
-| **Event dashboard** | Break down one show's leads, captures, staff activity, and lead profiles. | “Show me a dashboard for Dreamforce.” |
-| **Event comparison** | Compare two shows side by side, including activity, leads, and differences in who you reached. | “Compare Dreamforce and SaaStr.” |
+| Skill                 | What it helps with                                                                                                                                    | Try asking                                                |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| **Romify overview**   | Check which account and company you're connected to, what you can do, and how to review a proposed change.                                            | “Who am I connected as in Romify?”                        |
+| **Onboarding**        | Guide you through first-time setup or pick up an unfinished setup. Starting over is a separate action that requires approval.                         | “Help me finish setting up Romify for my next show.”      |
+| **Events**            | Set up a show, build its lead form and qualifying questions, import a guest list, and check whether your booth is ready to go live.                   | “Is our Dreamforce booth ready for the show?”             |
+| **Leads**             | Review individual scans and qualifying answers, find hot leads, export to Excel, and prepare or test follow-up emails.                                | “Show me the qualified leads from our last show.”         |
+| **CRM and delivery**  | Set up direct delivery to Salesforce or HubSpot, or use webhooks for Zapier and other systems. Choose where answers go and troubleshoot failed sends. | “Which leads from Dreamforce didn't reach HubSpot?”       |
+| **Team and account**  | Manage booth staff and their access, check remaining scans, and find billing or purchase details.                                                     | “How many scans do we have left?”                         |
+| **Dashboard summary** | Summarize results across recent or selected shows, including event totals and aggregate lead breakdowns.                                              | “Summarize our completed shows from the past six months.” |
+| **Event dashboard**   | Break down one show's leads, captures, staff activity, and lead profiles.                                                                             | “Show me a dashboard for Dreamforce.”                     |
+| **Event comparison**  | Compare two shows side by side, including activity, leads, and differences in who you reached.                                                        | “Compare Dreamforce and SaaStr.”                          |
 
 The three [dashboard skills](#event-results-dashboards) read and summarize results without changing records or exposing individual lead contact details.
 
@@ -48,13 +50,13 @@ For example, “Why didn't our Dreamforce leads reach HubSpot?” uses the **CRM
 
 You don't need to clone the repository or build anything. Choose the app you already use:
 
-| Where you work | How to get Romify |
-| --- | --- |
-| [Claude desktop / Cowork or Claude on the web](#claude-desktop-cowork-and-web) | Add the Romify marketplace and install it in Claude. |
-| [ChatGPT desktop / Codex](#chatgpt-desktop-and-codex) | Install from your workspace's **Plugins** tab when Romify is available. |
-| [ChatGPT web](#chatgpt-web) | Install the version your workspace admin has made available for the web. |
-| [Gemini on the web](#gemini-on-the-web) | Connect Romify directly from **Connected Apps** if your Google account supports custom apps. |
-| [Gemini CLI](#gemini-cli) | Install the prebuilt extension with both the Romify connection and skills. |
+| Where you work                                                                 | How to get Romify                                                                            |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| [Claude desktop / Cowork or Claude on the web](#claude-desktop-cowork-and-web) | Add the Romify marketplace and install it in Claude.                                         |
+| [ChatGPT desktop / Codex](#chatgpt-desktop-and-codex)                          | Install from your workspace's **Plugins** tab when Romify is available.                      |
+| [ChatGPT web](#chatgpt-web)                                                    | Install the version your workspace admin has made available for the web.                     |
+| [Gemini on the web](#gemini-on-the-web)                                        | Connect Romify directly from **Connected Apps** if your Google account supports custom apps. |
+| [Gemini CLI](#gemini-cli)                                                      | Install the prebuilt extension with both the Romify connection and skills.                   |
 
 After connecting, start a new conversation and ask **“Who am I connected as in Romify?”** and **“List my events.”** Check that the company and events are yours. If you have an older `romify-dev` or `romify-test` installation, replace it with **Romify MCP** and reconnect.
 
@@ -148,10 +150,10 @@ Packages and guides are in `dist/<target>/`; archives are in `dist/archives/`. B
 
 ### Starter prompts
 
-| Prompt | Expected answer |
-| --- | --- |
-| What can Romify do for my events? | An account-specific overview, a table of what Romify can help with before, during and after a show, and one suggested next step. |
-| Set up Romify for my next trade show | Guided first-time setup when needed, or a status summary and next action if the account is already set up. |
+| Prompt                                                               | Expected answer                                                                                                                  |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| What can Romify do for my events?                                    | An account-specific overview, a table of what Romify can help with before, during and after a show, and one suggested next step. |
+| Set up Romify for my next trade show                                 | Guided first-time setup when needed, or a status summary and next action if the account is already set up.                       |
 | Show my latest leads and send them to my CRM or marketing automation | Recent leads, their delivery status, and the available destinations. Sending or resending requires approval of the exact change. |
 
 ChatGPT and Codex promote the exact text through `interface.defaultPrompt` (three prompts, at most 128 characters each). Microsoft 365 Copilot adds short titles in `conversation_starters` without changing the text. Claude, GitHub Copilot and Gemini CLI show copyable examples in package documentation. Gemini app and Gemini Enterprise setup bundles include the same examples in their starter-prompt guides, not as native buttons.
@@ -169,23 +171,23 @@ Start-over requests follow Romify's review and approval flow.
 Three separate skills route summary, single-event and head-to-head requests.
 They read Romify without changing, sending or exporting leads.
 
-| Skill | Try asking | What you get |
-| --- | --- | --- |
-| Summary | “Show our completed events from the last 6 months.” | The 10 latest completed events by default, with a choice of number and period; event totals and who the leads are. |
-| Event | “Make a dashboard for Dreamforce 2026.” | One event at any stage, with lead and capture totals, staff activity and who the leads are. |
-| Comparison | “Compare Dreamforce and SaaStr.” | Two events side by side, with differences and charts that compare shares. For more than two, ask for a summary of those events. |
+| Skill      | Try asking                                          | What you get                                                                                                                    |
+| ---------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Summary    | “Show our completed events from the last 6 months.” | The 10 latest completed events by default, with a choice of number and period; event totals and who the leads are.              |
+| Event      | “Make a dashboard for Dreamforce 2026.”             | One event at any stage, with lead and capture totals, staff activity and who the leads are.                                     |
+| Comparison | “Compare Dreamforce and SaaStr.”                    | Two events side by side, with differences and charts that compare shares. For more than two, ask for a summary of those events. |
 
 All three keep contact details out of the dashboard. Country and state come
 from contact information; industry, employees and revenue come from the company
 profile Romify builds for the lead. Missing values are shown as Unknown.
 
-| Target | Output for all three styles |
-| --- | --- |
-| Claude | A live dashboard when the client offers a live dashboard or data artifact. Summary has number and period controls, Event has a show picker, and Comparison has two. The data runs with each viewer's own Romify access. Other Claude clients, including Claude Code, use snapshots. |
-| ChatGPT and Codex | A timestamped snapshot using native charts or visual output where available, otherwise a self-contained HTML dashboard or canvas. |
-| GitHub Copilot and Microsoft 365 Copilot | The same snapshot. GitHub Copilot uses the skills; Microsoft 365 uses the built-in agent instructions. |
-| Gemini CLI | The same snapshot, with the dashboard instructions built into the extension. |
-| Gemini app and Gemini Enterprise | The same snapshot when the supplied dashboard instructions are added to the app or supplied in chat. A connection alone does not install skills. |
+| Target                                   | Output for all three styles                                                                                                                                                                                                                                                         |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude                                   | A live dashboard when the client offers a live dashboard or data artifact. Summary has number and period controls, Event has a show picker, and Comparison has two. The data runs with each viewer's own Romify access. Other Claude clients, including Claude Code, use snapshots. |
+| ChatGPT and Codex                        | A timestamped snapshot using native charts or visual output where available, otherwise a self-contained HTML dashboard or canvas.                                                                                                                                                   |
+| GitHub Copilot and Microsoft 365 Copilot | The same snapshot. GitHub Copilot uses the skills; Microsoft 365 uses the built-in agent instructions.                                                                                                                                                                              |
+| Gemini CLI                               | The same snapshot, with the dashboard instructions built into the extension.                                                                                                                                                                                                        |
+| Gemini app and Gemini Enterprise         | The same snapshot when the supplied dashboard instructions are added to the app or supplied in chat. A connection alone does not install skills.                                                                                                                                    |
 
 Snapshots use data read in the conversation. Ask to refresh one or choose a
 different event, event count or time period.
@@ -208,11 +210,11 @@ different event, event count or time period.
 
 ### Local setup
 
-| Target | First rollout | Local setup |
-| --- | --- | --- |
-| `claude` | Active | Run `claude --plugin-dir dist/claude` and check `/mcp`, or use the generated repo marketplace. For Claude chat or Cowork, open **Customize → Plugins → Add → Upload plugin** and use the Claude ZIP, then connect Romify under **Connectors**. |
-| `openai` | Active | Deploy registers the local marketplace and installs the plugin with its connection in Codex. See [local Codex setup](#install-the-local-build-in-codex). ChatGPT desktop can browse the same catalog; test it separately. |
-| `gemini-cli` | Available from this checkout | [Build and test the Gemini CLI extension](#build-and-test-the-gemini-cli-extension). |
+| Target       | First rollout                | Local setup                                                                                                                                                                                                                                    |
+| ------------ | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `claude`     | Active                       | Run `claude --plugin-dir dist/claude` and check `/mcp`, or use the generated repo marketplace. For Claude chat or Cowork, open **Customize → Plugins → Add → Upload plugin** and use the Claude ZIP, then connect Romify under **Connectors**. |
+| `openai`     | Active                       | Deploy registers the local marketplace and installs the plugin with its connection in Codex. See [local Codex setup](#install-the-local-build-in-codex). ChatGPT desktop can browse the same catalog; test it separately.                      |
+| `gemini-cli` | Available from this checkout | [Build and test the Gemini CLI extension](#build-and-test-the-gemini-cli-extension).                                                                                                                                                           |
 
 ### Build and test the Gemini CLI extension
 
@@ -280,11 +282,11 @@ Repeat these checks when rolling out the Gemini CLI extension. Microsoft 365 sid
 
 Use an account on the configured Romify Hub. Use a Romify administrator for setup and full validation; ordinary users retain their own rights. Romify server administrators must verify each client's redirect URLs before rollout.
 
-| Client | Test and organization rollout | Public distribution (production Hub only) |
-| --- | --- | --- |
+| Client          | Test and organization rollout                                                                                                                   | Public distribution (production Hub only)                                                                                                                                                                                         |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ChatGPT / Codex | Sign in to Codex or ChatGPT and use an eligible workspace with custom plugins enabled. A ChatGPT workspace admin can publish to selected roles. | Use the [OpenAI submission portal workflow](https://developers.openai.com/plugins/deploy/submission) with an eligible publisher account, production endpoint, and verified listing. ChatGPT and Codex share the public directory. |
-| Claude | Use Claude Code or a Claude account with plugin upload enabled. Organization owners or admins control availability and connector policy. | Submit to Anthropic through the [Claude submission workflow](https://claude.com/docs/plugins/pre-submission-checklist) using only the production plugin folder, its license, and approved branding. |
-| Gemini CLI | Use a signed-in Gemini CLI account. Organization users need to follow their Gemini and extension policies. | Publish a production [Gemini CLI extension](https://geminicli.com/docs/extensions/) in a GitHub repository or release for installation and gallery discovery. |
+| Claude          | Use Claude Code or a Claude account with plugin upload enabled. Organization owners or admins control availability and connector policy.        | Submit to Anthropic through the [Claude submission workflow](https://claude.com/docs/plugins/pre-submission-checklist) using only the production plugin folder, its license, and approved branding.                               |
+| Gemini CLI      | Use a signed-in Gemini CLI account. Organization users need to follow their Gemini and extension policies.                                      | Publish a production [Gemini CLI extension](https://geminicli.com/docs/extensions/) in a GitHub repository or release for installation and gallery discovery.                                                                     |
 
 ### Developer authentication notes
 
