@@ -1,7 +1,11 @@
 # Romify plugins
 
 <!-- event-team:start -->
-Romify helps event teams set up shows and lead forms, review leads after a show, send them to Salesforce or HubSpot, and prepare follow-up emails. A flow is the form your booth staff fill in: contact details and qualifying questions.
+Romify helps trade show teams get ready for an event, capture and qualify leads at the booth, and follow up after the show. The Romify plugins let you work with your company's Romify records from your AI assistant: ask a question in plain language, check what needs attention, or prepare a change for review.
+
+- **Before the show:** Set up the event, add booth staff, import a guest list, and build the lead form. In Romify, this form is called a **flow**: it determines which contact details staff collect and which questions they ask to qualify a lead.
+- **At the booth:** Staff use the Romify mobile app to scan badges or business cards and record answers. The assistant can help you check booth readiness and review the leads already captured; it doesn't do the scanning.
+- **After the show:** Review qualified leads and their answers, prepare follow-up emails, and send selected leads to Salesforce or HubSpot. Check which leads arrived and which still need attention, or use a dashboard to compare this show's results with another event.
 
 Connect with your own Romify account. Ask “Who am I connected as in Romify?” before working on an event, then try “List my events.” Your permissions determine what you can see or change. When you ask for a change, review what will happen and approve it before it goes through.
 
