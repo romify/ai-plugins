@@ -8,6 +8,36 @@ Connect with your own Romify account. Ask “Who am I connected as in Romify?”
 To answer your request, your assistant and Romify may exchange event names, contact details, and lead form answers. Only share details you're allowed to use. [Get help with Romify](https://help.romify.io/).
 <!-- event-team:end -->
 
+## How the skills and MCP tools work together
+
+**Skills** guide the assistant through common event-team tasks. They help it choose the right workflow, ask for missing details, and explain the result. A skill alone does not connect to your account or contain your Romify data.
+
+**MCP tools** are the live connection to Romify Hub. MCP stands for Model Context Protocol: it lets your assistant read records and request actions in Romify using the account you signed in with. The tools available to you depend on your permissions.
+
+### The nine Romify skills
+
+| Skill | What it helps with | Try asking |
+| --- | --- | --- |
+| **Romify overview** | Check which account and company you're connected to, what you can do, and how to review a proposed change. | “Who am I connected as in Romify?” |
+| **Onboarding** | Guide you through first-time setup or pick up an unfinished setup. Starting over is a separate action that requires approval. | “Help me finish setting up Romify for my next show.” |
+| **Events** | Set up a show, build its lead form and qualifying questions, import a guest list, and check whether your booth is ready to go live. | “Is our Dreamforce booth ready for the show?” |
+| **Leads** | Review individual scans and qualifying answers, find hot leads, export to Excel, and prepare or test follow-up emails. | “Show me the qualified leads from our last show.” |
+| **CRM and delivery** | Set up Salesforce, HubSpot, or Zapier delivery, choose where answers go, and check or troubleshoot failed sends. | “Which leads from Dreamforce didn't reach HubSpot?” |
+| **Team and account** | Manage booth staff and their access, check remaining scans, and find billing or purchase details. | “How many scans do we have left?” |
+| **Dashboard summary** | Summarize results across recent or selected shows, including event totals and aggregate lead breakdowns. | “Summarize our completed shows from the past six months.” |
+| **Event dashboard** | Break down one show's leads, captures, staff activity, and lead profiles. | “Show me a dashboard for Dreamforce.” |
+| **Event comparison** | Compare two shows side by side, including activity, leads, and differences in who you reached. | “Compare Dreamforce and SaaStr.” |
+
+The three [dashboard skills](#event-results-dashboards) read and summarize results without changing records or exposing individual lead contact details.
+
+### What the live tools do
+
+- **Check identity and find the right action.** The assistant can verify the connected user, company, permissions, and setup status. It reads current Romify guidance and finds the tools for the task instead of assuming what your account can do.
+- **Read and check live records.** Tools can find events, forms, scans, leads, guest lists, team members, and connected systems. Other tools check event readiness, preview a follow-up email, or look up a delivery result.
+- **Make approved changes and verify outcomes.** With the right access, tools can edit an event or lead form, invite teammates, or send leads to a connected system. The assistant shows what will change and waits for your approval before applying it. For delivery, it checks what actually arrived rather than treating an accepted request as a successful send.
+
+For example, “Why didn't our Dreamforce leads reach HubSpot?” uses the **CRM and delivery** skill to guide the investigation. The tools look up the event, connection, and delivery status in Romify. The assistant can explain what it found without changing anything; if you want to retry a send, it should show the exact leads and destination before asking you to approve it.
+
 ## Install Romify in your AI assistant
 
 You don't need to clone the repository or build anything. Choose the app you already use:
