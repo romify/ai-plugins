@@ -4,10 +4,10 @@
   "description": "Capture, qualify and follow up with event leads in Romify, and sync them to Salesforce or HubSpot.",
   "author": {
     "name": "Romify",
-    "url": "https://hub.romify.io"
+    "url": "https://romify-dev-005-jaan.web.app"
   },
   "license": "Apache-2.0",
-  "homepage": "https://hub.romify.io",
+  "homepage": "https://romify-dev-005-jaan.web.app",
   "repository": "https://github.com/romify/ai-plugins",
   "interface": {
     "displayName": "Romify MCP",

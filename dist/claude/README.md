@@ -2,7 +2,7 @@
 
 Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, and prepare follow-up emails. Each person signs in with their own Romify account. Nothing changes without your approval.
 
-The plugin connects only to Romify at hub.romify.io. Sign in with your own Romify account. What you can see and do depends on your rights. Your assistant and Romify exchange event names, contact details, and lead form answers as needed to help with your request. You approve changes before they go through.
+The plugin connects only to Romify at romify-dev-005-jaan.web.app. Sign in with your own Romify account. What you can see and do depends on your rights. Your assistant and Romify exchange event names, contact details, and lead form answers as needed to help with your request. You approve changes before they go through.
 
 [Get help with Romify](https://help.romify.io/).
 
