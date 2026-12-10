@@ -8,7 +8,7 @@ import { unzipSync } from 'fflate';
 import { PNG } from 'pngjs';
 import { filesUnder } from './build.mjs';
 import {
-  archivePath, catalogs, catalogSource, connection, entrypoint, guidance, hasCommand, marketName, meta, options, platforms, readJson,
+  archivePath, archiveTargets, catalogs, catalogSource, connection, entrypoint, guidance, hasCommand, marketName, meta, options, platforms, readJson,
   root, run, statIfPresent, submission, targetDir, targets, version,
 } from './common.mjs';
 
@@ -311,7 +311,7 @@ async function validateTarget(config, target) {
     }
   }
   for (const path of ['LICENSE', 'NOTICE']) assert(packageFiles.has(path), `Missing ${path}`);
-  if (target === 'openai' || target === 'claude') {
+  if (archiveTargets.includes(target)) {
     const archive = unzipSync(await readFile(archivePath(config, target)));
     assert.deepEqual(Object.keys(archive).sort(), [...packageFiles.keys()].sort(), 'Archive must contain only the package files at its root');
     for (const [path, bytes] of packageFiles) assert(bytes.equals(archive[path]), `${path}: archive contents mismatch`);

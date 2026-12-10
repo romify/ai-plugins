@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { strToU8, zipSync } from 'fflate';
 import { PNG } from 'pngjs';
 import {
-  archivePath, catalogs, catalogSource, conversation, entrypoint, guidance, json, marketName, meta, options,
+  archivePath, archiveTargets, catalogs, catalogSource, conversation, entrypoint, guidance, json, marketName, meta, options,
   platforms, root, scopes, submission, targetDir, targets, version, write,
 } from './common.mjs';
 
@@ -211,7 +211,7 @@ function packageContents(target, config) {
           ...identity, contextFileName: 'GEMINI.md', mcpServers: { [name]: { httpUrl: mcp, oauth: { enabled: true } } },
         }),
         'GEMINI.md': `${instructions}\n`,
-        'README.md': `# ${displayName} for Gemini CLI\n\n${meta.long}\n${starterList}`,
+        'README.md': `# ${displayName} for Gemini CLI\n\n${meta.long}\n\n## Install and connect\n\nExtract the extension ZIP if you received one, then run \`gemini extensions install /path/to/extension\` with the directory containing \`gemini-extension.json\`. Open a new Gemini CLI session, run \`/mcp auth ${name}\`, and sign in to Romify in the browser. Ask “Who am I connected as in Romify?” to check the connection.\n${starterList}`,
       };
     case 'copilot-m365':
       return {
@@ -292,7 +292,7 @@ export async function build(config, selected = targets) {
     const dir = targetDir(target);
     const files = packageFiles(target, config);
     await Promise.all(Object.entries(files).map(([path, contents]) => write(join(dir, path), contents)));
-    if (target === 'claude' || target === 'openai') {
+    if (archiveTargets.includes(target)) {
       await write(archivePath(config, target), archive(files));
     }
     if (target === 'openai') {

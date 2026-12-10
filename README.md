@@ -103,9 +103,25 @@ different event, event count or time period.
 | `openai` | Active | Deploy registers the local marketplace and installs the plugin with its connection in Codex. Follow the sign-in instructions below. ChatGPT desktop can browse the same catalog; test it separately. |
 | `copilot-m365` | Not yet deployed | Install WIQD and use `deploy:copilot-m365 -- --tenant <tenant-id> --confirm-access`. The source action has an unresolved vault reference. WIQD generates the DCR action registration, validates and provisions in the selected tenant, then emits a sideload ZIP. If needed, upload it in Teams under **Apps → Manage your apps → Upload a custom app** and try it in Copilot. See the compatibility report before provisioning. |
 | `github-copilot` | Not yet deployed | Sign in to Copilot, then run deployment with `--confirm-access`. In VS Code, add the delivered marketplace in agent plugin settings and enable Romify; the same catalog works in the Copilot CLI. |
-| `gemini-cli` | Not yet deployed | Sign in to Gemini CLI, then run deployment with `--confirm-access`. It links the package while targeting the development Hub and installs it once configured for production. Verify in `gemini extensions list` and open a new session. |
+| `gemini-cli` | Available from this checkout | [Install and connect in Gemini CLI](#install-and-sign-in-to-romify-in-gemini-cli). |
 | `gemini-app` | Not yet deployed | Deployment prepares the listing, square placeholder, and registration checklist. Follow the generated guide in the Connected Apps console; the command does not register anything remotely. |
 | `gemini-enterprise` | Not yet deployed | Deployment prepares a connector settings file and admin guide. Follow the console instructions in the intended Cloud project. The documented custom MCP creation flow is console-only; the script does not change Cloud resources. |
+
+### Install and sign in to Romify in Gemini CLI
+
+Use a current Gemini CLI with extension skills support. From this checkout:
+
+```sh
+npm run build -- --target gemini-cli
+gemini extensions install ./dist/gemini-cli
+npm run test:gemini-cli -- --skip-live
+```
+
+For development, use `gemini extensions link ./dist/gemini-cli` instead so rebuilds take effect in new sessions. `npm run deploy:gemini-cli -- --confirm-access` builds and verifies the package, then links it for a development Hub or installs it for production.
+
+Open a new `gemini` session and sign in to Gemini if prompted. Run `/mcp auth romify` and complete the separate Romify sign-in in your browser. Use `/mcp list` to confirm `romify` is connected, then ask “Who am I connected as in Romify?” and “List my events.” The native test checks the enabled extension, Hub connection settings, and skills; it does not sign in for you.
+
+The build also creates `dist/archives/romify-gemini-cli.zip`. To install from the ZIP, extract it and pass the directory containing `gemini-extension.json` to `gemini extensions install`. For public distribution, build with the production Hub and use the extension ZIP as the asset in a dedicated extension release.
 
 ### Install and sign in to Romify MCP in Codex
 
@@ -148,7 +164,7 @@ Required now: **Claude web/Cowork and Claude Code**, and **ChatGPT desktop or de
 - [ ] Ask to rename a disposable dev event. Confirm the assistant shows the before and after and waits for human approval of the exact change. Cancel once and confirm nothing changed. On a separate preview, approve explicitly and verify the outcome in the Hub.
 - [ ] Confirm replies sound like an event teammate and don't expose tool names, identifiers, or raw data.
 
-Pending for a later rollout: repeat these checks after Microsoft 365 sideload, GitHub Copilot installation, Gemini app console registration and linking, Gemini Enterprise connector setup, and Gemini CLI installation. The first rollout does not require accounts for these platforms.
+Repeat these checks when rolling out the Gemini CLI extension. Microsoft 365 sideload, GitHub Copilot installation, Gemini app console registration and linking, and Gemini Enterprise connector setup remain separate rollouts.
 
 ## Accounts and permissions
 

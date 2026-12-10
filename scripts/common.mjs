@@ -17,6 +17,7 @@ export const [connection, platforms, meta, guidance, conversation, { version }, 
 ]);
 
 export const targets = ['openai', 'claude', 'github-copilot', 'copilot-m365', 'gemini-cli', 'gemini-app', 'gemini-enterprise'];
+export const archiveTargets = ['claude', 'openai', 'gemini-cli'];
 export const catalogs = {
   openai: '.agents/plugins/marketplace.json',
   claude: '.claude-plugin/marketplace.json',
@@ -79,6 +80,7 @@ export function run(command, args, { cwd = root, capture = false } = {}) {
   if (result.status !== 0) {
     throw new Error(`${command} ${args.join(' ')} failed (${result.signal ?? result.status}).${capture ? ` ${result.stderr?.trim() || result.stdout?.trim() || ''}` : ''}`);
   }
+  if (capture === 'stdout-or-stderr') return result.stdout.trim() ? result.stdout : result.stderr;
   return result.stdout ?? '';
 }
 
