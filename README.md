@@ -124,10 +124,10 @@ These commands install the prebuilt packages. Use them if you already use Claude
    ```sh
    codex plugin marketplace add romify/ai-plugins
    codex plugin add romify@romify-openai
-   codex mcp login romify --oauth-client-registration dcr --scopes romify:read
+   codex mcp login romify --oauth-client-registration dcr --scopes romify:read,romify:write,romify:external,romify:account
    ```
 
-2. Finish sign-in in the browser, then start a new Codex session. This sign-in grants read access; changes require the appropriate additional permissions.
+2. Finish sign-in in the browser, then start a new Codex session. This requests standard customer permissions for reading, changing Romify data, managing connected systems, and managing the account. Your Romify role still controls which actions you can take. To use read-only access, sign in with `--scopes romify:read`; rerun the full command above when you need to make changes.
 
 ## Build and validate
 
@@ -238,10 +238,10 @@ The build also updates the root Gemini manifest and skills for direct GitHub ins
 From the checkout, run `npm run deploy:openai`, or if the marketplace is already registered, run `codex plugin add romify@romify-openai`. Then sign in to the **bundled** connection:
 
 ```sh
-codex mcp login romify --oauth-client-registration dcr --scopes romify:read
+codex mcp login romify --oauth-client-registration dcr --scopes romify:read,romify:write,romify:external,romify:account
 ```
 
-Approve sign-in in the browser, then start a fresh Codex session and ask “Who am I connected as in Romify?” No separately configured server is needed. To test changes, sign in again with the additional permissions required by the operation.
+Approve sign-in in the browser, then start a fresh Codex session and ask “Who am I connected as in Romify?” No separately configured server is needed. The command requests the standard customer scopes. On any environment, check that the connector points to your Hub before approving changes.
 
 If the marketplace is already registered for another source, keep using that source or remove its registration before switching to this checkout.
 

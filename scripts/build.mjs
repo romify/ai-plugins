@@ -44,14 +44,14 @@ const answerGuides = {
   'romify-leads': leadReview,
   'romify-crm': leadDelivery,
 };
-const onboarding = `1. Call ${tools.onboarding} directly once the user agrees. Do not research the event or company yourself or read other guidance first. If the setup option is unavailable, direct the user to Setup › Get started in Romify Hub.
+const onboarding = `1. Call ${tools.onboarding} directly once the user agrees. Do not research the event or company yourself or read other guidance first. If the setup option is unavailable, direct the user to Setup › Setup guide in Romify Hub.
 2. Show Romify's opening message, then ask its questions one at a time with no calls between them. Use the wording and choices it gives you.
 3. Say setup is underway, submit all answers together, and quietly check at the interval Romify gives you.
 4. When Romify needs the user, relay its message, link and choices as given. Send back only what the user actually said.
 5. If the event is unconfirmed, ask for dates and city or an organizer link. Relay any stop and recovery choices plainly. Retry only on request; never confirm for the user.
 6. When done, show Romify's summary rows as given, including every limitation and any separate note. Do not guess where any result came from. End with the training instruction and link Romify returns.
 
-If asked to start setup over, read the onboarding guidance, use Romify's start-over option, show what would be removed in plain words, and wait for explicit approval before applying it. If Romify refuses, relay its sentence.`;
+If asked to start setup over, read the onboarding guidance, use Romify's start-over option, explain that it removes all event lead management events, captures, leads and forms, follow-up emails and CRM connections, including records created outside setup, and wait for explicit approval before applying it. If Romify refuses, relay its sentence.`;
 const routing = `First call ${tools.principal} to check identity, setup, and permissions. If disconnected, ask the user to sign in and stop. For an explicit setup request, follow romify-onboarding. ${offerFirst} If they accept, follow romify-onboarding. For other tasks read start from ${tools.guide}, use its index to find the task topic, then use ${tools.finder} for the right action.`;
 const routes = otherSkills.map((skill) => [
   skill.name,
