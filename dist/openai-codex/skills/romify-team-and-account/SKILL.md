@@ -2,7 +2,7 @@
 name: romify-team-and-account
 description: "Use to invite booth staff or teammates to Romify, change their rights or remove access, check scans left, buy more scans, manage automatic purchases, find receipts or invoices, or update Romify billing or a payment card."
 metadata:
-  version: "0.1.8"
+  version: "0.1.9"
 ---
 
 Follow the romify skill first, and offer setup if Romify recommends it.

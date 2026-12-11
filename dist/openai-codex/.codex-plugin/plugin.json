@@ -1,6 +1,6 @@
 {
   "name": "romify",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Capture, qualify and follow up with event leads in Romify, and sync them to Salesforce or HubSpot.",
   "author": {
     "name": "Romify",

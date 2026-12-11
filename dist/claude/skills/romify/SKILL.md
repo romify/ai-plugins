@@ -2,7 +2,7 @@
 name: romify
 description: "Use for general Romify or Romify Hub questions: what can it do, how do I sign in, why do I lack access, or how do I review a change?"
 metadata:
-  version: "0.1.8"
+  version: "0.1.9"
 ---
 
 First call romify_get_principal to check identity, setup, and permissions. If disconnected, ask the user to sign in and stop. For an explicit setup request, follow romify-onboarding. If Romify recommends setup, offer it once in Romify’s words. If declined, help with the original request. If they accept, follow romify-onboarding. For other tasks read start from romify_get_system_instructions, use its index to find the task topic, then use romify_tool_map for the right action.

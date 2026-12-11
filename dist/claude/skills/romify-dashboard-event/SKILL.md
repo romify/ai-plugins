@@ -2,7 +2,7 @@
 name: romify-dashboard-event
 description: "Use for a dashboard or results breakdown for one Romify event: dashboard for Dreamforce, how a named show or the last show went, or a show's lead breakdown by industry or country. Not event setup, readiness or individual leads."
 metadata:
-  version: "0.1.8"
+  version: "0.1.9"
 ---
 
 First call romify_get_principal to check identity, setup and permissions. If disconnected, ask the person to sign in and stop. Read start from romify_get_system_instructions and use romify_tool_map.
