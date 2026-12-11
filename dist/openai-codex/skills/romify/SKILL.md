@@ -2,10 +2,10 @@
 name: romify
 description: "Use for general Romify or Romify Hub questions: what can it do, how do I sign in, why do I lack access, or how do I review a change?"
 metadata:
-  version: "0.1.9"
+  version: "0.1.10"
 ---
 
-First call romify_get_principal to check identity, setup, and permissions. If disconnected, ask the user to sign in and stop. For an explicit setup request, follow romify-onboarding. If Romify recommends setup, offer it once in Romify’s words. If declined, help with the original request. If they accept, follow romify-onboarding. For other tasks read start from romify_get_system_instructions, use its index to find the task topic, then use romify_tool_map for the right action.
+First call romify_get_principal to check identity, setup, and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. For an explicit setup request, follow romify-onboarding. If Romify recommends setup, offer it once in Romify’s words. If declined, help with the original request. If they accept, follow romify-onboarding. For other tasks read start from romify_get_system_instructions, use its index to find the task topic, then use romify_tool_map for the right action.
 
 - Getting started and reviewing changes: read `start`.
 - What Romify does: read `product-model`.

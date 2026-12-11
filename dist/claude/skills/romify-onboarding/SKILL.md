@@ -2,7 +2,7 @@
 name: romify-onboarding
 description: "Use when setting up Romify for the first time, finishing an incomplete setup, or asking to start Romify setup over."
 metadata:
-  version: "0.1.9"
+  version: "0.1.10"
 ---
 
 Follow the romify skill first, and offer setup if Romify recommends it.

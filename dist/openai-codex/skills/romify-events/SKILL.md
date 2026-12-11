@@ -2,7 +2,7 @@
 name: romify-events
 description: "Use for Romify booth or trade show setup: create events, check readiness, test or train, go live, edit a lead form or qualifying questions, or upload attendee, guest or account lists. Not completed-event lists, results, or dashboards."
 metadata:
-  version: "0.1.9"
+  version: "0.1.10"
 ---
 
 Follow the romify skill first, and offer setup if Romify recommends it.

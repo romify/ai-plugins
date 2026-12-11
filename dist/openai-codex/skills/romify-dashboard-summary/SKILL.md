@@ -2,10 +2,10 @@
 name: romify-dashboard-summary
 description: "Use for Romify dashboards or aggregate results across events: latest shows, last N shows, completed events in a period, or where our leads came from across shows. Also use for summaries of three or more named events. Not individual leads or exports."
 metadata:
-  version: "0.1.9"
+  version: "0.1.10"
 ---
 
-First call romify_get_principal to check identity, setup and permissions. If disconnected, ask the person to sign in and stop. Read start from romify_get_system_instructions and use romify_tool_map.
+First call romify_get_principal to check identity, setup and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. Read start from romify_get_system_instructions and use romify_tool_map.
 
 For dashboards, read `events`, `captures-and-leads`, `read-recipes`, `response-envelopes` from romify_get_system_instructions after checking identity.
 

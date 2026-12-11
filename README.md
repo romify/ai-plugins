@@ -127,7 +127,7 @@ These commands install the prebuilt packages. Use them if you already use Claude
    codex mcp login romify --oauth-client-registration dcr --scopes romify:read,romify:write,romify:external,romify:account
    ```
 
-2. Finish sign-in in the browser, then start a new Codex session. This requests standard customer permissions for reading, changing Romify data, managing connected systems, and managing the account. Your Romify role still controls which actions you can take. To use read-only access, sign in with `--scopes romify:read`; rerun the full command above when you need to make changes.
+2. Finish sign-in in the browser, then start a new Codex session. This requests standard customer permissions for reading, changing Romify data, managing connected systems, and managing the account. Your Romify role still controls which actions you can take.
 
 ## Build and validate
 
@@ -195,8 +195,8 @@ different event, event count or time period.
 ### Developer checks for skill routing
 
 - `npm run smoke:mcp` checks both directions of topic coverage
-  and prints a topic-by-skill matrix. The connection needs read and write
-  discovery access, but the smoke test does not make changes.
+  and prints a topic-by-skill matrix. The connection needs all four customer
+  permissions for discovery, but the smoke test does not make changes.
 - `npm run eval:triggers` runs the 63-prompt corpus with the local Claude
   package and prints per-skill precision and recall, including dashboard style
   selection and prompts that should stay with lead review, event setup or a
@@ -290,7 +290,7 @@ Use an account on the configured Romify Hub. Use a Romify administrator for setu
 
 ### Developer authentication notes
 
-The Romify sign-in page grants delegated OAuth rights: `romify:read` for viewing, `romify:write` for changes, `romify:external` for leads and external systems, and `romify:account` for account tasks. The selected client's consent and Romify's role checks determine what is available. The smoke test requests read and write access for discovery but makes only read calls. Plugin packages must never include staff permissions, passwords, client secrets or user tokens. Replace placeholder artwork before public submission.
+The Romify sign-in page grants delegated OAuth rights: `romify:read` for viewing, `romify:write` for changes, `romify:external` for leads and external systems, and `romify:account` for account tasks. The selected client's consent and Romify's role checks determine what is available. Request all four customer scopes. Romify requests all four at consent when a client omits the scope parameter. The smoke test uses all four and makes no changes. Plugin packages must never include staff permissions, passwords, client secrets or user tokens. Replace placeholder artwork before public submission.
 
 ## Releasing to the directories
 

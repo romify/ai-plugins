@@ -2,10 +2,10 @@
 name: romify-dashboard-compare
 description: "Use for Romify head-to-head show results: compare two events, A vs B, or this year's show against last year's. Also use for incomplete requests like Compare Slush: look up the named show, then clarify. For three or more, offer a summary."
 metadata:
-  version: "0.1.9"
+  version: "0.1.10"
 ---
 
-First call romify_get_principal to check identity, setup and permissions. If disconnected, ask the person to sign in and stop. Read start from romify_get_system_instructions and use romify_tool_map.
+First call romify_get_principal to check identity, setup and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. Read start from romify_get_system_instructions and use romify_tool_map.
 
 For dashboards, read `events`, `captures-and-leads`, `read-recipes`, `response-envelopes` from romify_get_system_instructions after checking identity.
 

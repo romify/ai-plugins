@@ -2,7 +2,7 @@
 name: romify-leads
 description: "Use to review individual Romify leads or scans, count hot leads, review leads before sending them, export leads to Excel, or write, personalize, test or troubleshoot follow-up email. Not event results, lead-source charts or dashboards."
 metadata:
-  version: "0.1.9"
+  version: "0.1.10"
 ---
 
 Follow the romify skill first, and offer setup if Romify recommends it.

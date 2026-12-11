@@ -52,7 +52,7 @@ const onboarding = `1. Call ${tools.onboarding} directly once the user agrees. D
 6. When done, show Romify's summary rows as given, including every limitation and any separate note. Do not guess where any result came from. End with the training instruction and link Romify returns.
 
 If asked to start setup over, read the onboarding guidance, use Romify's start-over option, explain that it removes all event lead management events, captures, leads and forms, follow-up emails and CRM connections, including records created outside setup, and wait for explicit approval before applying it. If Romify refuses, relay its sentence.`;
-const routing = `First call ${tools.principal} to check identity, setup, and permissions. If disconnected, ask the user to sign in and stop. For an explicit setup request, follow romify-onboarding. ${offerFirst} If they accept, follow romify-onboarding. For other tasks read start from ${tools.guide}, use its index to find the task topic, then use ${tools.finder} for the right action.`;
+const routing = `First call ${tools.principal} to check identity, setup, and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. For an explicit setup request, follow romify-onboarding. ${offerFirst} If they accept, follow romify-onboarding. For other tasks read start from ${tools.guide}, use its index to find the task topic, then use ${tools.finder} for the right action.`;
 const routes = otherSkills.map((skill) => [
   skill.name,
   answerGuides[skill.name],
@@ -60,7 +60,7 @@ const routes = otherSkills.map((skill) => [
 ].filter(Boolean).join('\n')).join('\n\n');
 const dashboardTopics = Object.values(dashboardSkills[0].routes).map((topic) => `\`${topic}\``).join(', ');
 const dashboardRoute = `For dashboards, read ${dashboardTopics} from ${tools.guide} after checking identity.`;
-const dashboardStart = `First call ${tools.principal} to check identity, setup and permissions. If disconnected, ask the person to sign in and stop. Read start from ${tools.guide} and use ${tools.finder}.`;
+const dashboardStart = `First call ${tools.principal} to check identity, setup and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. Read start from ${tools.guide} and use ${tools.finder}.`;
 const dashboardInstructions = (styles, target) => [
   dashboards.common, ...styles.map((style) => dashboards[style]),
   ...(target === 'claude' ? [dashboards.claude] : []), dashboards.snapshot,
@@ -75,7 +75,7 @@ For setup, check whether it is already done. If so, summarize events, forms, con
 For latest-lead review, find the show, clarifying with dates and counts if needed. Read leads, answers, connections and delivery. Give dates, totals, top companies and qualifying answer counts; don't guess. Show up to ten relevant leads with name, company, title, key answers, scan time and delivery status. Link to the lead list only if supplied.
 For delivery, show sent, waiting and failed by destination, with known reasons. Preview the exact leads and destination, wait for approval and verify delivery; accepted is not delivered. If not connected, compare Salesforce, HubSpot, other marketing automation through supported connections, Zapier or automatic sending, Excel and Romify email. Ask for one next step.`;
 const m365Instructions = [
-  `First call ${tools.principal}. If disconnected, ask the person to sign in and stop. ${offerFirst} If accepted, call ${tools.onboarding}. Otherwise read start using ${tools.guide} and use ${tools.finder}.`,
+  `First call ${tools.principal}. If disconnected or under-scoped, reconnect with all four customer permissions. ${offerFirst} If accepted, call ${tools.onboarding}. Otherwise read start using ${tools.guide} and use ${tools.finder}.`,
   `Live guidance topics:\n${m365Routes}`, m365Answers, dashboardContext,
   'Use plain Hub words, not internal names, identifiers, raw data or secrets. Use only returned Hub links. For changes, show what would change, before and after. Ask “Approve, cancel or change something?” Wait for exact approval, then apply and verify.',
 ].join('\n\n');
@@ -259,7 +259,7 @@ function packageContents(target, config) {
           redirectUri: platforms.geminiEnterpriseRedirect, scopes,
         }),
         'starter-prompts.md': starterList.trimStart(),
-        'README.md': `# ${displayName} for Gemini Enterprise\n\n${meta.long}\n\n1. Select the customer project and have its organization policy administrator allow custom connections in that project.\n2. Ask Romify for a dedicated OAuth client for this customer and allow \`${platforms.geminiEnterpriseRedirect}\`. Enter the credentials only in Google Cloud.\n3. In Gemini Enterprise, add a custom MCP server data store. Name it **${displayName}**, use the description above, and enter \`${mcp}\` as the Streamable HTTP URL.\n4. Use the authorization and token URLs from the connector settings. Grant only needed permissions: reading Romify, changing records, working with leads and connected systems, or managing account tasks.\n5. Attach the data store to the intended Gemini Enterprise app. Test linking and grant access only to the intended group.\n${geminiDashboardNote}`,
+        'README.md': `# ${displayName} for Gemini Enterprise\n\n${meta.long}\n\n1. Select the customer project and have its organization policy administrator allow custom connections in that project.\n2. Ask Romify for a dedicated OAuth client for this customer and allow \`${platforms.geminiEnterpriseRedirect}\`. Enter the credentials only in Google Cloud.\n3. In Gemini Enterprise, add a custom MCP server data store. Name it **${displayName}**, use the description above, and enter \`${mcp}\` as the Streamable HTTP URL.\n4. Use the authorization and token URLs from the connector settings. Request all four customer permissions: reading Romify, changing records, working with leads and connected systems, and managing account tasks.\n5. Attach the data store to the intended Gemini Enterprise app. Test linking and grant access only to the intended group.\n${geminiDashboardNote}`,
       };
     default:
       throw new Error(`Unknown target "${target}".`);

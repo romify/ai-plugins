@@ -16,7 +16,7 @@ const loopback = '127.0.0.1';
 const port = 53683;
 const callback = '/callback';
 const redirectUrl = `http://${loopback}:${port}${callback}`;
-const smokeScope = 'romify:read romify:write';
+const smokeScope = 'romify:account romify:external romify:read romify:write';
 const toolsWithExtensions = ListToolsResultSchema.extend({ tools: ToolSchema.passthrough().array() });
 
 async function cacheFor(config) {
