@@ -2,7 +2,7 @@
   "mcpServers": {
     "romify": {
       "type": "http",
-      "url": "https://romify-dev-005-jaan.web.app/mcp"
+      "url": "https://test-hub.romify.io/mcp"
     }
   }
 }

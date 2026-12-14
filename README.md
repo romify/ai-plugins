@@ -83,7 +83,7 @@ Open **Plugins** in your workspace and install **Romify MCP** if your admin has 
 ### Gemini on the web
 
 1. Open [Connected Apps in Gemini on the web](https://gemini.google.com/apps), then under **Custom apps** choose **Add a custom app**. You don't need to download or upload a ZIP.
-2. Enter your Romify Hub's connection URL. For this repository's development Hub, use `https://romify-dev-005-jaan.web.app/mcp`. Select **Next** and follow the Romify sign-in prompts.
+2. Enter your Romify Hub's connection URL. For this repository's test Hub, use `https://test-hub.romify.io/mcp`. Select **Next** and follow the Romify sign-in prompts.
 3. In a new Gemini chat, type `@`, select the Romify connection, and ask **“Who am I connected as in Romify?”** Then try **“List my events.”**
 
 Google's [custom app setup](https://support.google.com/gemini/answer/17209137?hl=en) currently requires an eligible personal Google account and is set up on the web, not in the Mac app. **Customize → Skills → Upload skill** doesn't connect to Romify. If you don't see **Custom apps**, use the prebuilt Gemini CLI extension below for the live connection and bundled skills.
