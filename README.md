@@ -20,7 +20,7 @@ To answer your request, your assistant and Romify may exchange event names, cont
 
 **MCP tools** are the live connection to Romify Hub. MCP stands for Model Context Protocol: it lets your assistant read records and request actions in Romify using the account you signed in with. The tools available to you depend on your permissions.
 
-### The nine Romify skills
+### The ten Romify skills
 
 | Skill                 | What it helps with                                                                                                                                    | Try asking                                                |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -28,6 +28,7 @@ To answer your request, your assistant and Romify may exchange event names, cont
 | **Onboarding**        | Guide you through first-time setup or pick up an unfinished setup. Starting over is a separate action that requires approval.                         | “Help me finish setting up Romify for my next show.”      |
 | **Events**            | Set up a show, build its lead form and qualifying questions, import a guest list, and check whether your booth is ready to go live.                   | “Is our Dreamforce booth ready for the show?”             |
 | **Leads**             | Review individual scans and qualifying answers, find hot leads, export to Excel, and prepare or test follow-up emails.                                | “Show me the qualified leads from our last show.”         |
+| **Meeting Scheduler** | Add, test, and manage personal or team booking links; check which link a rep gets at an event. No CRM connection is needed.                              | “Add my HubSpot Meetings link to Romify.”                 |
 | **CRM and delivery**  | Set up direct delivery to Salesforce or HubSpot, or use webhooks for Zapier and other systems. Choose where answers go and troubleshoot failed sends. | “Which leads from Dreamforce didn't reach HubSpot?”       |
 | **Team and account**  | Manage booth staff and their access, check remaining scans, and find billing or purchase details.                                                     | “How many scans do we have left?”                         |
 | **Dashboard summary** | Summarize results across recent or selected shows, including event totals and aggregate lead breakdowns.                                              | “Summarize our completed shows from the past six months.” |
@@ -160,10 +161,10 @@ ChatGPT and Codex promote the exact text through `interface.defaultPrompt` (thre
 
 Run `npm run deploy:<target>` or `npm run test:<target>`. `npm run deploy:active` preflights and deploys only the entries in [target config](config/targets.json): Claude and OpenAI. Production deploy commands require typing `deploy prod` in a terminal. None of the deploy commands publishes publicly.
 
-For a new account or unfinished setup, the plugin offers first-time setup before the original request. Romify supplies the questions, performs setup after the answers, and returns what the plugin should show: the event check, summary, and team training link. The plugin does not research or define the setup rules itself.
+For a new account or unfinished setup, the plugin offers first-time setup before the original request, except when the request is specifically about meeting booking links. Romify supplies the questions, performs setup after the answers, and returns what the plugin should show: the event check, summary, and team training link. The plugin does not research or define the setup rules itself.
 
 The core skills route to the live guidance for first setup, events and lists,
-leads and follow-up, CRM and outgoing deliveries, and team and account tasks.
+leads and follow-up, meeting booking links, CRM and outgoing deliveries, and team and account tasks.
 Start-over requests follow Romify's review and approval flow.
 
 ### Event results dashboards
@@ -197,7 +198,7 @@ different event, event count or time period.
 - `npm run smoke:mcp` checks both directions of topic coverage
   and prints a topic-by-skill matrix. The connection needs all four customer
   permissions for discovery, but the smoke test does not make changes.
-- `npm run eval:triggers` runs the 63-prompt corpus with the local Claude
+- `npm run eval:triggers` runs the 68-prompt corpus with the local Claude
   package and prints per-skill precision and recall, including dashboard style
   selection and prompts that should stay with lead review, event setup or a
   non-Romify task. It requires a signed-in Claude Code session.

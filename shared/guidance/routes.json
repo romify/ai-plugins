@@ -10,7 +10,7 @@
     {
       "name": "romify",
       "description": "Use for general Romify or Romify Hub questions: what can it do, how do I sign in, why do I lack access, or how do I review a change?",
-      "routes": {"Getting started and reviewing changes":"start","What Romify does":"product-model","Understanding a result":"response-envelopes","Signing in or checking access":"authentication","Finding other tasks":"index"}
+      "routes": {"Getting started and reviewing changes":"start","What Romify does":"product-model","Understanding a result":"response-envelopes","Signing in or checking access":"authentication","Adding, testing or checking a meeting booking link":"meeting-scheduler","Finding other tasks":"index"}
     },
     {
       "name": "romify-onboarding",
@@ -28,8 +28,13 @@
       "routes": {"Scans and lead review":"captures-and-leads","Searching, counting and exporting leads":"read-recipes","Writing or editing follow-up email":"follow-up-email-templates","Testing or troubleshooting follow-up email":"follow-up-email-testing","Personalizing a message":"magic-words"}
     },
     {
+      "name": "romify-meeting-scheduler",
+      "description": "Use to set up, test, activate, deactivate, archive or restore a Romify meeting booking link (Calendly, HubSpot Meetings or Chili Piper), or check which personal or team link a rep gets at an event. Not for CRM connections or booking an appointment.",
+      "routes": {"Meeting Scheduler links, prefill and event coverage":"meeting-scheduler"}
+    },
+    {
       "name": "romify-crm",
-      "description": "Use to connect Salesforce or HubSpot to Romify, set up a campaign, choose where answers go or fill in values automatically, check whether leads arrived, fix failed sends, or send leads to Zapier or another system (webhook).",
+      "description": "Use to connect Salesforce or HubSpot to Romify, set up a campaign, choose where answers go or fill in values automatically, check whether leads arrived, fix failed sends, or send leads to Zapier or another system (webhook). For HubSpot Meetings booking URLs, use romify-meeting-scheduler.",
       "routes": {"Connecting a sales system":"crm-connections","Salesforce campaigns and setup checks":"salesforce","HubSpot setup checks":"hubspot","Choosing where answers go or filling in values automatically":"mappings-and-defaults","Checking whether leads arrived or fixing failed sends":"crm-sync-verification","Sending leads automatically to Zapier or another system":"webhooks"}
     },
     {

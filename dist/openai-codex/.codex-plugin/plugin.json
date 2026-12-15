@@ -1,6 +1,6 @@
 {
   "name": "romify",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Capture, qualify and follow up with event leads in Romify, and sync them to Salesforce or HubSpot.",
   "author": {
     "name": "Romify",
@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "Romify MCP",
     "shortDescription": "Capture and follow up leads",
-    "longDescription": "Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, and prepare follow-up emails. Each person signs in with their own Romify account. Nothing changes without your approval.",
+    "longDescription": "Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, prepare follow-up emails, and manage meeting booking links. Each person signs in with their own Romify account. Nothing changes without your approval.",
     "developerName": "Romify",
     "category": "Productivity",
     "capabilities": [

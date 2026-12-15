@@ -1,6 +1,6 @@
 # Romify MCP for Gemini CLI
 
-Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, and prepare follow-up emails. Each person signs in with their own Romify account. Nothing changes without your approval.
+Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, prepare follow-up emails, and manage meeting booking links. Each person signs in with their own Romify account. Nothing changes without your approval.
 
 ## Install and connect
 

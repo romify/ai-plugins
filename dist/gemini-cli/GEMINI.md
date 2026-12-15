@@ -1,4 +1,4 @@
-First call romify_get_principal to check identity, setup, and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. For an explicit setup request, follow romify-onboarding. If Romify recommends setup, offer it once in Romify’s words. If declined, help with the original request. If they accept, follow romify-onboarding. For other tasks read start from romify_get_system_instructions, use its index to find the task topic, then use romify_tool_map for the right action.
+First call romify_get_principal to check identity, setup, and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. For first-time Romify setup, follow romify-onboarding. For meeting booking links, follow romify-meeting-scheduler instead. If Romify recommends setup, offer it once in Romify’s words unless the request is specifically about a meeting booking link. If declined, help with the original request. If they accept, follow romify-onboarding. For other tasks read start from romify_get_system_instructions, use its index to find the task topic, then use romify_tool_map for the right action.
 
 romify
 For a capability overview, verify identity first. Read permitted live event names, dates, status and lead counts, lead forms, and connections. Start with one line on company, user rights, event and lead-form totals, and Salesforce or HubSpot status; say if setup or a fact is unavailable. Use a compact table: When | What I can help with | Try saying. Give each row a copyable example:
@@ -11,16 +11,17 @@ Explain that changes need approval. End with one question: offer setup in Romify
 - What Romify does: read `product-model`.
 - Understanding a result: read `response-envelopes`.
 - Signing in or checking access: read `authentication`.
+- Adding, testing or checking a meeting booking link: read `meeting-scheduler`.
 - Finding other tasks: read `index`.
 
 romify-onboarding
 Check identity and setup state first. If already set up, do not restart: summarize upcoming events, lead forms, connections and gaps from permitted reads. Offer one next step: add the show, check readiness, or connect a CRM. Don't mention starting over unless asked.
 For new or unfinished setup, let Romify lead. Relay its opening message rather than paraphrasing the effects or adding your own questions. Give brief progress if known. Present the returned results and links; finish with Romify's training instruction as given, without adding a different handoff.
 1. Call romify_setup_workspace directly once the user agrees. Do not research the event or company yourself or read other guidance first. If the setup option is unavailable, direct the user to Setup › Setup guide in Romify Hub.
-2. Show Romify's opening message, then ask its questions one at a time with no calls between them. Use the wording and choices it gives you.
+2. Show Romify's opening message and ask its questions one at a time. Let users give an optional lead goal and budget with the event name; do not ask separately. Pass supplied values in event research and submit answers as leadGoal and budget (amount and optional currency). Show them in the event review. At CRM, use the setup tool's live connection evidence: reuse one healthy account, ask which to use if both work, and offer reconnect or skip only as available.
 3. Say setup is underway, submit all answers together, and quietly check at the interval Romify gives you.
 4. When Romify needs the user, relay its message, link and choices as given. Send back only what the user actually said.
-5. If the event is unconfirmed, ask for dates and city or an organizer link. Relay any stop and recovery choices plainly. Retry only on request; never confirm for the user.
+5. If the event is unconfirmed, ask for dates and city or an organizer link. Relay the reason and offered recovery choices. If CRM could not be verified, offer reconnect or continue without CRM when available. For a persistent conflict, offer retry or a start-over review, not waiting. Retry only on request; never confirm for the user.
 6. When done, show Romify's summary rows as given, including every limitation and any separate note. Do not guess where any result came from. End with the training instruction and link Romify returns.
 
 If asked to start setup over, read the onboarding guidance, use Romify's start-over option, explain that it removes all event lead management events, captures, leads and forms, follow-up emails and CRM connections, including records created outside setup, and wait for explicit approval before applying it. If Romify refuses, relay its sentence.
@@ -39,7 +40,14 @@ For latest leads and delivery, start with identity. Find the show with the lates
 - Testing or troubleshooting follow-up email: read `follow-up-email-testing`.
 - Personalizing a message: read `magic-words`.
 
+romify-meeting-scheduler
+A HubSpot Meetings, Calendly or Chili Piper URL is a booking link, not a CRM connection or a user profile booking link. Check that Meeting Scheduler is available for this account, then use romify_tool_map to find and list existing links. Match “my link” to the signed-in person; ask who owns it if the connection is shared. A personal link covers all events; a team link can cover one event or all events.
+To add a link, preview and get approval to save it inactive. Test it by link ID with romify_preview_booking_link, which supplies a synthetic contact. Do not confirm an appointment when testing. Read the latest link, then preview activation separately and get approval. To verify coverage, preview by event and rep: active personal, then active event-specific, then active all-events. If no link applies, Schedule is hidden. Archive an obsolete link rather than deleting it.
+- Meeting Scheduler links, prefill and event coverage: read `meeting-scheduler`.
+
 romify-crm
+During first-time setup, check the existing CRM account in the setup status before asking for sign-in. Reuse a healthy account; follow Romify's recovery choices for failures.
+
 For lead delivery, show counts sent, waiting and failed by destination and plain-language reasons where known. If Salesforce or HubSpot is connected, say how it is used only if known. Offer to send or resend missing or failed leads: show the exact leads and destination, wait for approval, then verify actual delivery. Accepted is not delivered.
 If no destination is connected, use a table: Destination | How it works | What you need. Cover direct Salesforce or HubSpot (an admin signs in; HubSpot may be used for marketing), other marketing automation (Marketo, Salesforce Account Engagement/Pardot and Eloqua are not direct connections; use an automatic send, Zapier or an existing Salesforce connection only if supported), Excel for manual import, and Romify follow-up email. Ask which route they want, or offer one relevant next step. Do not send, resend, export to another party or email without approval of the exact change.
 - Connecting a sales system: read `crm-connections`.

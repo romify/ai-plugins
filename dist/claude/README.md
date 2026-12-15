@@ -1,6 +1,6 @@
 # Romify MCP
 
-Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, and prepare follow-up emails. Each person signs in with their own Romify account. Nothing changes without your approval.
+Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, prepare follow-up emails, and manage meeting booking links. Each person signs in with their own Romify account. Nothing changes without your approval.
 
 The plugin connects only to Romify at test-hub.romify.io. Sign in with your own Romify account. What you can see and do depends on your rights. Your assistant and Romify exchange event names, contact details, and lead form answers as needed to help with your request. You approve changes before they go through.
 
