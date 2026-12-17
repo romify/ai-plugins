@@ -9,6 +9,7 @@ Follow the romify skill first, and offer setup if Romify recommends it.
 
 For the request, read the matching topic from romify_get_system_instructions:
 - Event planning, readiness, testing, training or going live: read `events`.
+- Organizer badge API kits, Badge (QR) samples, Badge AI settings, or switching back during a show: read `badge-scanning`.
 - Lead forms and qualifying questions: read `flows-and-questions`.
 - Importing attendee, guest or account lists: read `reference-lists`.
 - Assigning a guest list or using list answers: read `guest-lists-and-list-answers`.
