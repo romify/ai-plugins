@@ -81,7 +81,7 @@ Lead review: find the show, clarifying with dates and counts. Read leads, answer
 Delivery: show sent, waiting and failed by destination and why. Review exact leads and destination, get approval and verify delivery; accepted is not delivered. If disconnected, compare Salesforce, HubSpot, supported marketing automation, Zapier, Excel and Romify email. Offer one next step.`;
 const m365Instructions = [
   `First call ${tools.principal}. If disconnected or under-scoped, reconnect with all four customer permissions. ${offerFirst} If accepted, call ${tools.onboarding}. Otherwise read start using ${tools.guide} and use ${tools.finder}.`,
-  `Live guidance topics:\n${m365Routes}`, m365Answers, 'Booking links: read meeting-scheduler, not CRM or user profiles. Check availability. Save inactive with approval, test with synthetic details without confirming a meeting, then separately approve activation. Verify by event and rep.', dashboardContext,
+  `Topics:\n${m365Routes}`, m365Answers, 'Booking links: read meeting-scheduler, not CRM or user profiles. Check availability. Save inactive with approval, test with synthetic details without confirming a meeting, then separately approve activation. Verify by event and rep.', dashboardContext,
   'Use plain Hub words, not internal names, identifiers, raw data or secrets. Use only returned Hub links. For changes, show what would change, before and after. Ask “Approve, cancel or change something?” Wait for exact approval, then apply and verify.',
 ].join('\n\n');
 

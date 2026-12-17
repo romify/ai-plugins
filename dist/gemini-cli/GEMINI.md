@@ -28,6 +28,7 @@ If asked to start setup over, read the onboarding guidance, use Romify's start-o
 
 romify-events
 - Event planning, readiness, testing, training or going live: read `events`.
+- Organizer badge scanning kits, Badge (QR) samples, Badge AI settings, or switching back during a show: read `badge-scanning`.
 - Lead forms and qualifying questions: read `flows-and-questions`.
 - Importing attendee, guest or account lists: read `reference-lists`.
 - Assigning a guest list or using list answers: read `guest-lists-and-list-answers`.

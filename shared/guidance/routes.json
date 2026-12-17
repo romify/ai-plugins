@@ -20,7 +20,7 @@
     {
       "name": "romify-events",
       "description": "Use for Romify booth or trade show setup: create events, check readiness, test or train, go live, edit a lead form or qualifying questions, or upload attendee, guest or account lists. Not completed-event lists, results, or dashboards.",
-      "routes": {"Event planning, readiness, testing, training or going live":"events","Lead forms and qualifying questions":"flows-and-questions","Importing attendee, guest or account lists":"reference-lists","Assigning a guest list or using list answers":"guest-lists-and-list-answers"}
+      "routes": {"Event planning, readiness, testing, training or going live":"events","Organizer badge scanning kits, Badge (QR) samples, Badge AI settings, or switching back during a show":"badge-scanning","Lead forms and qualifying questions":"flows-and-questions","Importing attendee, guest or account lists":"reference-lists","Assigning a guest list or using list answers":"guest-lists-and-list-answers"}
     },
     {
       "name": "romify-leads",
