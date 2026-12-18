@@ -4,6 +4,8 @@ Set up events and lead forms, review leads after a show, send leads to Salesforc
 
 The plugin connects only to Romify at test-hub.romify.io. Sign in with your own Romify account. What you can see and do depends on your rights. Your assistant and Romify exchange event names, contact details, and lead form answers as needed to help with your request. You approve changes before they go through.
 
+Ask “Who am I signed in as?”, “Switch to my other Romify account” or “Sign me out.” Signing out ends the Romify connection for all chats in this app that share it. Sign in again through the app’s Romify connector settings.
+
 [Get help with Romify](https://help.romify.io/).
 
 ## Try asking

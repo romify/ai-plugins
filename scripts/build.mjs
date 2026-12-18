@@ -18,6 +18,12 @@ const dashboardName = (style) => `romify-dashboard-${style}`;
 const dashboardSkills = skills.filter(({ name }) => dashboardStyles.some((style) => name === dashboardName(style)));
 const otherSkills = skills.filter((skill) => !dashboardSkills.includes(skill));
 const followCore = 'Follow the romify skill first, and offer setup if Romify recommends it.';
+const connectionRoute = 'For signing in, checking identity, signing out or switching Romify accounts, use romify-sign-in instead of onboarding.';
+const connectionHelp = 'Ask “Who am I signed in as?”, “Switch to my other Romify account” or “Sign me out.” Signing out ends the Romify connection for all chats in this app that share it. Sign in again through the app’s Romify connector settings.';
+const signIn = `1. Call ${tools.principal} to check the connection. If not connected or Romify rejects the sign-in, tell the user to sign in to Romify through this app’s connector or app settings. Never ask for a password, code or credentials and never sign in for the user.
+2. Say who is signed in, the Romify organization, their role and their permissions in event-team terms. Use “sign in”, “sign out”, “Romify connection” and “permissions”. Leave all protocol names, permission identifiers and error codes out of replies. Do not start workspace setup for these requests.
+3. Only on a request to sign out, disconnect, revoke this connection or switch accounts or organizations, first say that all chats using this same Romify connection in this app will be signed out. Then call ${tools.signOut} and report the result. On success, discard the old credentials and explain that signing in again through the app’s Romify connector settings creates a new connection. If you cannot complete sign-out, say so plainly and point the user to the app’s settings to check the connection.
+4. To switch, ask the user to sign in again there as their other Romify user. Do not claim the switch is complete until ${tools.principal} on the new connection confirms it.`;
 const starterList = `\n## Try asking\n\n${meta.prompts.map(([, text]) => `- ${text}`).join('\n')}\n`;
 const licenseSection = "\n## License\n\nThe plugin files are licensed under Apache 2.0. Using the Romify service requires a Romify account and is governed by your organization's Romify agreement and the Romify End User License Agreement. The Romify name and logo are not licensed.\n";
 const marketplaceRepository = new URL(meta.repository).pathname.slice(1);
@@ -60,11 +66,12 @@ const onboarding = `1. Call ${tools.onboarding} directly once the user agrees. D
 6. When done, show Romify's summary rows as given, including every limitation and any separate note. Do not guess where any result came from. End with the training instruction and link Romify returns.
 
 If asked to start setup over, read the onboarding guidance, use Romify's start-over option, explain that it removes all event lead management events, captures, leads and forms, follow-up emails and CRM connections, including records created outside setup, and wait for explicit approval before applying it. If Romify refuses, relay its sentence.`;
-const routing = `First call ${tools.principal} to check identity, setup, and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. For first-time Romify setup, follow romify-onboarding. For meeting booking links, follow romify-meeting-scheduler instead. ${offerFirst} If they accept, follow romify-onboarding. For other tasks read start from ${tools.guide}, use its index to find the task topic, then use ${tools.finder} for the right action.`;
+const routing = `${connectionRoute} Otherwise, first call ${tools.principal} to check identity, setup, and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. For first-time Romify setup, follow romify-onboarding. For meeting booking links, follow romify-meeting-scheduler instead. ${offerFirst} If they accept, follow romify-onboarding. For other tasks read start from ${tools.guide}, use its index to find the task topic, then use ${tools.finder} for the right action.`;
 const routes = otherSkills.map((skill) => [
   skill.name,
   answerGuides[skill.name],
-  skill.name === 'romify-onboarding' ? onboarding : routeLines(skill),
+  skill.name === 'romify-onboarding' ? onboarding
+    : skill.name === 'romify-sign-in' ? signIn : routeLines(skill),
 ].filter(Boolean).join('\n')).join('\n\n');
 const dashboardTopics = Object.values(dashboardSkills[0].routes).map((topic) => `\`${topic}\``).join(', ');
 const dashboardRoute = `For dashboards, read ${dashboardTopics} from ${tools.guide} after checking identity.`;
@@ -78,15 +85,16 @@ const instructions = `${routing}\n\n${routes}\n\n${dashboardContext}\n\n${conver
 // This client has one instruction field (8,000 characters), not per-task skills.
 const m365Routes = otherSkills.map(({ name, routes }) =>
   `${name}: ${Object.values(routes).join(', ')}`).join('\n');
-const m365Answers = `Overview: read events, forms and connections. Give company, rights, totals and CRM status, then a When | What I can help with | Try saying table for show and account tasks. Staff scan in the app. Offer one next step.
-Setup: if done, summarize events, forms, connections and gaps; don't restart. Otherwise relay onboarding's opening and questions as given, with no reads between questions. Submit together and quietly check progress. Relay recovery choices; don't retry or confirm for the person. Return the summary, limitations, links and next steps. For start-over, review removals and wait for approval.
-Lead review: find the show, clarifying with dates and counts. Read leads, answers, connections and delivery. Give dates, totals, top companies and qualifying counts; don't guess. Show up to ten leads with name, company, title, answers, scan time and delivery status. Link the full list if supplied.
-Delivery: show sent, waiting and failed by destination and why. Review exact leads and destination, get approval and verify delivery; accepted is not delivered. If disconnected, compare Salesforce, HubSpot, supported marketing automation, Zapier, Excel and Romify email. Offer one next step.`;
+const m365Answers = `Overview: summarize live company, rights, event/form totals and CRM status. Give show and account tasks with copyable prompts. Staff scan in the app.
+Setup: if done, summarize events, forms, connections and gaps. Otherwise relay onboarding verbatim, with no reads between questions. Submit answers together, check progress and relay recovery, results and next steps. Never retry or confirm for the user. For start-over, review removals and get approval.
+Lead review: identify the show by dates and counts. Give totals, top companies and qualifying counts, without guessing. Show up to ten leads with name, company, title, answers, scan time and delivery. Use returned links.
+Delivery: show sent, waiting and failed by destination and why. Approve exact leads and destination, then verify delivery. If disconnected, compare Salesforce, HubSpot, supported marketing automation, Zapier, Excel and Romify email.`;
 const m365BadgeKits = 'Badge kits: follow badge-scanning. Submit kit keys only to the setup tool. Save partial kits; complete kits make QR primary for this event.';
 const m365Instructions = [
-  `Call ${tools.principal} first; reconnect with all four customer permissions if needed. ${offerFirst} If accepted, call ${tools.onboarding}. Otherwise read start from ${tools.guide} and use ${tools.finder}.`,
+  `Connection requests: call ${tools.principal}; report user, organization, role and permissions. If disconnected, direct sign-in through app settings. On sign-out or switch request only, explain all chats sharing this connection sign out, then call ${tools.signOut}. Stop using it; direct sign-in with the desired account. Never request credentials or sign in for the user.`,
+  `For other requests call ${tools.principal} first; reconnect with all four customer permissions if needed. ${offerFirst} If accepted, call ${tools.onboarding}. Otherwise read start from ${tools.guide} and use ${tools.finder}.`,
   `Topics:\n${m365Routes}`, m365Answers, m365BadgeKits, 'Booking links: read meeting-scheduler. Check availability, approve inactive save, test without booking, then approve activation. Verify by event and rep.', dashboardContext,
-  'Use Hub words and returned links. Never echo secrets. Show before and after; ask “Approve, cancel or change something?” Apply only after approval and verify.',
+  'Use Hub words and returned links. Hide secrets. Preview changes, get approval, apply and verify.',
 ].join('\n\n');
 
 function skillFiles(target) {
@@ -99,6 +107,8 @@ function skillFiles(target) {
       sections = [routing, routeLines(skill), conversation.trim(), capabilityOverview];
     } else if (skill.name === 'romify-onboarding') {
       sections = [followCore, setupAnswer, onboarding];
+    } else if (skill.name === 'romify-sign-in') {
+      sections = [signIn];
     } else {
       sections = [
         skill.name === 'romify-meeting-scheduler'
@@ -171,10 +181,11 @@ function packageContents(target, config) {
   const help = listingLinks.supportURL
     ? `[Get help with Romify](${listingLinks.supportURL}).`
     : 'Support link: needs a value from Romify.';
-  const geminiDashboardGuide = {
+  const geminiGuides = {
     'dashboard-instructions.md': `# Romify event dashboards\n\n${dashboardStart}\n\n${dashboardContext}\n`,
+    'sign-in-instructions.md': `# Manage your Romify connection\n\n${signIn}\n`,
   };
-  const geminiDashboardNote = '\nUse [dashboard instructions](dashboard-instructions.md) in an app that supports custom instructions, or supply them in the conversation alongside the event-results request. The connection settings alone do not install skills.\n';
+  const geminiGuidanceNote = '\nUse [dashboard instructions](dashboard-instructions.md) and [sign-in instructions](sign-in-instructions.md) in an app that supports custom instructions, or supply them in the conversation with the matching request. The connection settings alone do not install skills.\n';
 
   switch (target) {
     case 'openai':
@@ -198,7 +209,7 @@ function packageContents(target, config) {
             ...(openai && { extensions: { 'com.openai': { auth: { type: 'oauth', client: { mode: 'dcr' } } } } }),
           } },
         }),
-        'README.md': `# ${displayName}\n\n${meta.long}\n\n${help}\n${starterList}`,
+        'README.md': `# ${displayName}\n\n${meta.long}\n\n${connectionHelp}\n\n${help}\n${starterList}`,
         ...(openai ? { 'assets/icon.png': png(48), 'assets/logo.png': png(512), 'assets/README.md': assetNote }
           : { 'com.github.copilot/README.md': `This package uses the shared Romify skills and connection. There are no Copilot-only commands.\n${starterList}` }),
       };
@@ -214,7 +225,7 @@ function packageContents(target, config) {
         '.mcp.json': json({ mcpServers: { [name]: { type: 'http', url: mcp } } }),
         'assets/icon.png': png(512),
         'assets/README.md': assetNote,
-        'README.md': `# ${displayName}\n\n${meta.long}\n\nThe plugin connects only to Romify at ${new URL(hub).hostname}. Sign in with your own Romify account. What you can see and do depends on your rights. Your assistant and Romify exchange event names, contact details, and lead form answers as needed to help with your request. You approve changes before they go through.\n\n${help}\n${starterList}\n## Install in Claude Code\n\n\`/plugin install ${name} --marketplace ${marketplaceRepository}\`\n`,
+        'README.md': `# ${displayName}\n\n${meta.long}\n\nThe plugin connects only to Romify at ${new URL(hub).hostname}. Sign in with your own Romify account. What you can see and do depends on your rights. Your assistant and Romify exchange event names, contact details, and lead form answers as needed to help with your request. You approve changes before they go through.\n\n${connectionHelp}\n\n${help}\n${starterList}\n## Install in Claude Code\n\n\`/plugin install ${name} --marketplace ${marketplaceRepository}\`\n`,
       };
     case 'gemini-cli':
       return {
@@ -251,7 +262,7 @@ function packageContents(target, config) {
     case 'gemini-app': {
       const redirects = platforms.geminiAppRedirectOrigins.flatMap((origin) => [`${origin}/r/*`, `${origin}/a/*`]);
       return {
-        ...geminiDashboardGuide,
+        ...geminiGuides,
         'listing.json': json({
           ...identity, displayName, longDescription: meta.long, homepage: hub, support: meta.support,
           privacy, terms, logo: './logo.svg',
@@ -259,19 +270,19 @@ function packageContents(target, config) {
         'registration.json': json({ serverUrl: mcp, authorizationMetadataUrl: `${hub}/.well-known/oauth-authorization-server/oauth`, redirectAllowlist: redirects }),
         'logo.svg': svg,
         'starter-prompts.md': starterList.trimStart(),
-        'README.md': `# ${displayName} for Gemini\n\n${meta.long}\n\n${assetNote}\n1. Sign in to the Connected Apps console with the account that owns the listing.\n2. Create a listing for **${displayName}** and enter the copy, legal links and square logo from this bundle.\n3. Set the connection URL to \`${mcp}\`. Use OAuth authorization code plus PKCE; prefer discovery and dynamic registration. Check that Google finds JSON metadata rather than an HTML fallback.\n4. Ask the Romify server team to allow these callback patterns:\n${redirects.map((url) => `   - \`${url}\``).join('\n')}\n5. Test linking, return to the app later to check persistent sign-in, then submit the listing for review. Do not publish a development listing.\n${geminiDashboardNote}`,
+        'README.md': `# ${displayName} for Gemini\n\n${meta.long}\n\n${assetNote}\n1. Sign in to the Connected Apps console with the account that owns the listing.\n2. Create a listing for **${displayName}** and enter the copy, legal links and square logo from this bundle.\n3. Set the connection URL to \`${mcp}\`. Use OAuth authorization code plus PKCE; prefer discovery and dynamic registration. Check that Google finds JSON metadata rather than an HTML fallback.\n4. Ask the Romify server team to allow these callback patterns:\n${redirects.map((url) => `   - \`${url}\``).join('\n')}\n5. Test linking, return to the app later to check persistent sign-in, then submit the listing for review. Do not publish a development listing.\n${geminiGuidanceNote}`,
       };
     }
     case 'gemini-enterprise':
       return {
-        ...geminiDashboardGuide,
+        ...geminiGuides,
         'connector.json': json({
           ...identity, displayName, longDescription: meta.long, transport: 'streamable-http', serverUrl: mcp,
           authorizationUrl: `${hub}/oauth/authorize`, tokenUrl: `${hub}/oauth/token`,
           redirectUri: platforms.geminiEnterpriseRedirect, scopes,
         }),
         'starter-prompts.md': starterList.trimStart(),
-        'README.md': `# ${displayName} for Gemini Enterprise\n\n${meta.long}\n\n1. Select the customer project and have its organization policy administrator allow custom connections in that project.\n2. Ask Romify for a dedicated OAuth client for this customer and allow \`${platforms.geminiEnterpriseRedirect}\`. Enter the credentials only in Google Cloud.\n3. In Gemini Enterprise, add a custom MCP server data store. Name it **${displayName}**, use the description above, and enter \`${mcp}\` as the Streamable HTTP URL.\n4. Use the authorization and token URLs from the connector settings. Request all four customer permissions: reading Romify, changing records, working with leads and connected systems, and managing account tasks.\n5. Attach the data store to the intended Gemini Enterprise app. Test linking and grant access only to the intended group.\n${geminiDashboardNote}`,
+        'README.md': `# ${displayName} for Gemini Enterprise\n\n${meta.long}\n\n1. Select the customer project and have its organization policy administrator allow custom connections in that project.\n2. Ask Romify for a dedicated OAuth client for this customer and allow \`${platforms.geminiEnterpriseRedirect}\`. Enter the credentials only in Google Cloud.\n3. In Gemini Enterprise, add a custom MCP server data store. Name it **${displayName}**, use the description above, and enter \`${mcp}\` as the Streamable HTTP URL.\n4. Use the authorization and token URLs from the connector settings. Request all four customer permissions: reading Romify, changing records, working with leads and connected systems, and managing account tasks.\n5. Attach the data store to the intended Gemini Enterprise app. Test linking and grant access only to the intended group.\n${geminiGuidanceNote}`,
       };
     default:
       throw new Error(`Unknown target "${target}".`);

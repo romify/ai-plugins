@@ -2,7 +2,7 @@
 name: romify-crm
 description: "Use to connect Salesforce or HubSpot to Romify, set up a campaign, choose where answers go or fill in values automatically, check whether leads arrived, fix failed sends, or send leads to Zapier or another system (webhook). For HubSpot Meetings booking URLs, use romify-meeting-scheduler."
 metadata:
-  version: "0.1.16"
+  version: "0.1.17"
 ---
 
 Follow the romify skill first, and offer setup if Romify recommends it.

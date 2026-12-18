@@ -2,6 +2,8 @@
 
 Set up events and lead forms, review leads after a show, send leads to Salesforce or HubSpot, prepare follow-up emails, and manage meeting booking links. Each person signs in with their own Romify account. Nothing changes without your approval.
 
+Ask “Who am I signed in as?”, “Switch to my other Romify account” or “Sign me out.” Signing out ends the Romify connection for all chats in this app that share it. Sign in again through the app’s Romify connector settings.
+
 [Get help with Romify](https://help.romify.io/).
 
 ## Try asking

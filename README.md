@@ -20,11 +20,12 @@ To answer your request, your assistant and Romify may exchange event names, cont
 
 **MCP tools** are the live connection to Romify Hub. MCP stands for Model Context Protocol: it lets your assistant read records and request actions in Romify using the account you signed in with. The tools available to you depend on your permissions.
 
-### The ten Romify skills
+### Romify skills
 
 | Skill                 | What it helps with                                                                                                                                    | Try asking                                                |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| **Romify overview**   | Check which account and company you're connected to, what you can do, and how to review a proposed change.                                            | “Who am I connected as in Romify?”                        |
+| **Romify overview**   | Learn what you can do and how to review a proposed change.                                                                                             | “What can Romify do for my events?”                       |
+| **Sign in and out**   | Check your user, organization and permissions, switch accounts, or end the Romify connection for all chats in this app that share it.                   | “Who am I signed in as?” / “Sign me out.”                 |
 | **Onboarding**        | Guide you through first-time setup or pick up an unfinished setup. Starting over is a separate action that requires approval.                         | “Help me finish setting up Romify for my next show.”      |
 | **Events**            | Set up a show, build its lead form and qualifying questions, import a guest list, and check whether your booth is ready to go live.                   | “Is our Dreamforce booth ready for the show?”             |
 | **Leads**             | Review individual scans and qualifying answers, find hot leads, export to Excel, and prepare or test follow-up emails.                                | “Show me the qualified leads from our last show.”         |
@@ -36,6 +37,10 @@ To answer your request, your assistant and Romify may exchange event names, cont
 | **Event comparison**  | Compare two shows side by side, including activity, leads, and differences in who you reached.                                                        | “Compare Dreamforce and SaaStr.”                          |
 
 The three [dashboard skills](#event-results-dashboards) read and summarize results without changing records or exposing individual lead contact details.
+
+To switch, ask the assistant to switch your Romify account, then sign in as
+the other user through the app’s Romify connector settings. Sign-out affects
+that connection only. A new sign-in creates a new connection.
 
 For custom integrations, Romify can send leads to other systems through webhooks, and those systems can also retrieve leads through the Romify REST API.
 

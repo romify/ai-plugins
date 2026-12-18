@@ -1,6 +1,7 @@
 {
   "tools": {
     "principal": "romify_get_principal",
+    "signOut": "romify_sign_out",
     "guide": "romify_get_system_instructions",
     "finder": "romify_tool_map",
     "onboarding": "romify_setup_workspace",
@@ -9,8 +10,13 @@
   "skills": [
     {
       "name": "romify",
-      "description": "Use for general Romify or Romify Hub questions: what can it do, how do I sign in, why do I lack access, or how do I review a change?",
-      "routes": {"Getting started and reviewing changes":"start","What Romify does":"product-model","Understanding a result":"response-envelopes","Signing in or checking access":"authentication","Adding, testing or checking a meeting booking link":"meeting-scheduler","Finding other tasks":"index"}
+      "description": "Use for general Romify or Romify Hub questions: what can it do, why can't I use a feature, or how do I review a change?",
+      "routes": {"Getting started and reviewing changes":"start","What Romify does":"product-model","Understanding a result":"response-envelopes","Adding, testing or checking a meeting booking link":"meeting-scheduler","Finding other tasks":"index"}
+    },
+    {
+      "name": "romify-sign-in",
+      "description": "Use to sign in, log in, connect Romify, check who is signed in or which Romify account or organization is connected, switch accounts or organizations, sign out, log out, disconnect Romify, or revoke this app’s Romify access.",
+      "routes": {"Managing this Romify connection":"authentication"}
     },
     {
       "name": "romify-onboarding",
