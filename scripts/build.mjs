@@ -42,11 +42,14 @@ For lead delivery, show counts sent, waiting and failed by destination and plain
 If no destination is connected, use a table: Destination | How it works | What you need. Cover direct Salesforce or HubSpot (an admin signs in; HubSpot may be used for marketing), other marketing automation (Marketo, Salesforce Account Engagement/Pardot and Eloqua are not direct connections; use an automatic send, Zapier or an existing Salesforce connection only if supported), Excel for manual import, and Romify follow-up email. Ask which route they want, or offer one relevant next step. Do not send, resend, export to another party or email without approval of the exact change.`;
 const meetingScheduler = `A HubSpot Meetings, Calendly or Chili Piper URL is a booking link, not a CRM connection or a user profile booking link. Check that Meeting Scheduler is available for this account, then use romify_tool_map to find and list existing links. Match “my link” to the signed-in person; ask who owns it if the connection is shared. A personal link covers all events; a team link can cover one event or all events.
 To add a link, preview and get approval to save it inactive. Test it by link ID with romify_preview_booking_link, which supplies a synthetic contact. Do not confirm an appointment when testing. Read the latest link, then preview activation separately and get approval. To verify coverage, preview by event and rep: active personal, then active event-specific, then active all-events. If no link applies, Schedule is hidden. Archive an obsolete link rather than deleting it.`;
+const badgeKits = `Read the live badge-scanning guidance. For a pasted organizer email or PDF, match the event edition and provider (including the service address if ambiguous), then use the badge-kit catalog to map document labels to the required settings. Send only the needed values to the setup tool, including organizer-issued access keys. Ask only for required settings that are missing or unclear; do not send the user to Hub to re-enter what they provided. For example, a SPARGO sample Badge ID is not the Device ID that pairs with its access key.
+Review the exact preview. Saving a complete kit makes Badge (QR) primary for that event. Show that change in the same approval; use the explicit AI option if the user wants to save without enabling QR. Verify the event afterward. Reusable lead forms and other events stay unchanged. For a requested switch back, explain that Badge (AI) becomes primary when supported, otherwise Business Card when supported. A vendor sample lookup is a separate action; follow the live guidance before testing.`;
 const answerGuides = {
   romify: capabilityOverview,
   'romify-onboarding': setupAnswer,
   'romify-leads': leadReview,
   'romify-crm': leadDelivery,
+  'romify-events': badgeKits,
   'romify-meeting-scheduler': meetingScheduler,
 };
 const onboarding = `1. Call ${tools.onboarding} directly once the user agrees. Do not research the event or company yourself or read other guidance first. If the setup option is unavailable, direct the user to Setup › Setup guide in Romify Hub.
@@ -79,10 +82,11 @@ const m365Answers = `Overview: read events, forms and connections. Give company,
 Setup: if done, summarize events, forms, connections and gaps; don't restart. Otherwise relay onboarding's opening and questions as given, with no reads between questions. Submit together and quietly check progress. Relay recovery choices; don't retry or confirm for the person. Return the summary, limitations, links and next steps. For start-over, review removals and wait for approval.
 Lead review: find the show, clarifying with dates and counts. Read leads, answers, connections and delivery. Give dates, totals, top companies and qualifying counts; don't guess. Show up to ten leads with name, company, title, answers, scan time and delivery status. Link the full list if supplied.
 Delivery: show sent, waiting and failed by destination and why. Review exact leads and destination, get approval and verify delivery; accepted is not delivered. If disconnected, compare Salesforce, HubSpot, supported marketing automation, Zapier, Excel and Romify email. Offer one next step.`;
+const m365BadgeKits = 'Badge kits: follow badge-scanning. Submit kit keys only to the setup tool. Saving makes QR primary for this event unless AI is explicit.';
 const m365Instructions = [
-  `First call ${tools.principal}. If disconnected or under-scoped, reconnect with all four customer permissions. ${offerFirst} If accepted, call ${tools.onboarding}. Otherwise read start using ${tools.guide} and use ${tools.finder}.`,
-  `Topics:\n${m365Routes}`, m365Answers, 'Booking links: read meeting-scheduler, not CRM or user profiles. Check availability. Save inactive with approval, test with synthetic details without confirming a meeting, then separately approve activation. Verify by event and rep.', dashboardContext,
-  'Use plain Hub words, not internal names, identifiers, raw data or secrets. Use only returned Hub links. For changes, show what would change, before and after. Ask “Approve, cancel or change something?” Wait for exact approval, then apply and verify.',
+  `Call ${tools.principal} first; reconnect with all four customer permissions if needed. ${offerFirst} If accepted, call ${tools.onboarding}. Otherwise read start from ${tools.guide} and use ${tools.finder}.`,
+  `Topics:\n${m365Routes}`, m365Answers, m365BadgeKits, 'Booking links: read meeting-scheduler. Check availability, approve inactive save, test without booking, then approve activation. Verify by event and rep.', dashboardContext,
+  'Use Hub words and returned links. Never echo secrets. Show before and after; ask “Approve, cancel or change something?” Apply only after approval and verify.',
 ].join('\n\n');
 
 function skillFiles(target) {
