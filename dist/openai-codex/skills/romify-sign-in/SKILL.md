@@ -2,7 +2,7 @@
 name: romify-sign-in
 description: "Use to sign in, log in, connect Romify, check who is signed in or which Romify account or organization is connected, switch accounts or organizations, sign out, log out, disconnect Romify, or revoke this app’s Romify access."
 metadata:
-  version: "0.1.17"
+  version: "0.1.18"
 ---
 
 1. Call romify_get_principal to check the connection. If not connected or Romify rejects the sign-in, tell the user to sign in to Romify through this app’s connector or app settings. Never ask for a password, code or credentials and never sign in for the user.

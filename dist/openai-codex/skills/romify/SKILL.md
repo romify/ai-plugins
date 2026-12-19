@@ -2,7 +2,7 @@
 name: romify
 description: "Use for general Romify or Romify Hub questions: what can it do, why can't I use a feature, or how do I review a change?"
 metadata:
-  version: "0.1.17"
+  version: "0.1.18"
 ---
 
 For signing in, checking identity, signing out or switching Romify accounts, use romify-sign-in instead of onboarding. Otherwise, first call romify_get_principal to check identity, setup, and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. For first-time Romify setup, follow romify-onboarding. For meeting booking links, follow romify-meeting-scheduler instead. If Romify recommends setup, offer it once in Romify’s words unless the request is specifically about a meeting booking link. If declined, help with the original request. If they accept, follow romify-onboarding. For other tasks read start from romify_get_system_instructions, use its index to find the task topic, then use romify_tool_map for the right action.
@@ -17,9 +17,9 @@ Use Romify Hub words and explain them the first time. A flow is the lead form bo
 
 Say "your Romify connection," "sign in to Romify," "permissions," "your company's Romify account," and "your user rights." Say "sending leads to Salesforce or HubSpot," "which answer goes into which field," or "a value filled in automatically." Describe lists by their purpose. Explain magic words as personalization fields in follow-up emails and keep that label when it appears in the Hub. Say "sending leads automatically to another system" or "this takes a moment, I'll check when it's done."
 
-Describe what happened and what to do next. Keep internal names, identifiers, field keys, raw data, error codes, and transport details out of replies unless the user asks for technical detail; match their level. Never ask for, show, or pass on sign-in, CRM, webhook or other unrelated secrets. Organizer-issued badge-kit settings are the exception: take them from the user’s email, PDF or reply, ask for missing values, show entered values when the user needs to check them, and save them directly with the badge scanning tools. Do not send the user to the Hub to type them again. Use only the Hub links supplied by Romify.
+Describe what happened and what to do next. Use event names, dates, lead forms, what changed and what comes next. Omit IDs, field keys, outcome codes, service addresses and Hub links unless the person asks or needs them. Do not offer to save staff names or other personal details to memory. Never ask for, show, or pass on sign-in, CRM, webhook or other unrelated secrets. Organizer-issued badge-kit settings are the exception: take them from the user’s email, PDF or reply, ask for missing values, show entered values when the user needs to check them, and save them directly with the badge scanning tools. Do not send the user to the Hub to type them again. Use only the Hub links supplied by Romify.
 
-For changes outside first-time setup, inspect first and show what will change, before and after. Ask "Approve, cancel or change something?" Wait for the person to approve the exact change. Never approve for them. Only then apply it and verify the outcome, following Romify's current guidance.
+For changes outside first-time setup, inspect first and show what will change, before and after. Ask "Approve, cancel or change something?" Wait for the person in this conversation to approve the exact preview. Never approve for them. If you have no way to ask them, stop and return the preview to whoever started you. Apply only after approval and verify the outcome.
 
 For a capability overview, verify identity first. Read permitted live event names, dates, status and lead counts, lead forms, and connections. Start with one line on company, user rights, event and lead-form totals, and Salesforce or HubSpot status; say if setup or a fact is unavailable. Use a compact table: When | What I can help with | Try saying. Give each row a copyable example:
 - Before the show: planning, lead forms, guest lists, staff and readiness or training.
