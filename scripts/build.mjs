@@ -9,12 +9,14 @@ import {
 
 const { tools, skills } = guidance;
 const dashboardStyles = ['summary', 'event', 'compare'];
+const userDashboardStyles = ['users', 'user-history'];
 const dashboards = Object.fromEntries(await Promise.all(
-  ['common', ...dashboardStyles, 'snapshot', 'claude'].map(async (name) => [
+  ['common', ...dashboardStyles, ...userDashboardStyles, 'snapshot', 'claude'].map(async (name) => [
     name, (await readFile(join(root, 'shared/guidance/dashboards', `${name}.md`), 'utf8')).trim(),
   ]),
 ));
 const dashboardName = (style) => `romify-dashboard-${style}`;
+const userDashboardGuides = Object.fromEntries(userDashboardStyles.map((style) => [dashboardName(style), dashboards[style]]));
 const dashboardSkills = skills.filter(({ name }) => dashboardStyles.some((style) => name === dashboardName(style)));
 const otherSkills = skills.filter((skill) => !dashboardSkills.includes(skill));
 const followCore = 'Follow the romify skill first, and offer setup if Romify recommends it.';
@@ -59,6 +61,7 @@ const answerGuides = {
   'romify-crm': leadDelivery,
   'romify-events': badgeKits,
   'romify-meeting-scheduler': meetingScheduler,
+  ...userDashboardGuides,
 };
 const onboarding = `1. Call ${tools.onboarding} directly once the user agrees. Do not research the event or company yourself or read other guidance first. If the setup option is unavailable, direct the user to Setup › Setup guide in Romify Hub.
 2. Show Romify's opening message and ask its questions one at a time. Let users give an optional lead goal and budget with the event name; do not ask separately. Pass supplied values in event research and submit answers as leadGoal and budget (amount and optional currency). Show them in the event review. At CRM, use the setup tool's live connection evidence: reuse one healthy account, ask which to use if both work, and offer reconnect or skip only as available.
@@ -85,17 +88,20 @@ const dashboardInstructions = (styles, target) => [
 const dashboardContext = `${dashboardRoute}\n\n${dashboardInstructions(dashboardStyles)}`;
 const instructions = `${routing}\n\n${routes}\n\n${dashboardContext}\n\n${conversation.trim()}`;
 // This client has one instruction field (8,000 characters), not per-task skills.
-const m365Routes = otherSkills.map(({ name, routes }) =>
-  `${name}: ${Object.values(routes).join(', ')}`).join('\n');
-const m365Answers = `Overview: summarize live company, rights, event/form totals and CRM status. Give show and account tasks with copyable prompts. Staff scan in the app.
-Setup: if done, summarize events, forms, connections and gaps. Otherwise relay onboarding verbatim, with no reads between questions. Submit answers together, check progress and relay recovery, results and next steps. Never retry or confirm for the user. For start-over, review removals and get approval.
-Lead review: identify the show by dates and counts. Give totals, top companies and qualifying counts, without guessing. Show up to ten leads with name, company, title, answers, scan time and delivery. Use returned links.
-Delivery: show sent, waiting and failed by destination and why. Approve exact leads and destination, then verify delivery. If disconnected, compare Salesforce, HubSpot, supported marketing automation, Zapier, Excel and Romify email.`;
+const m365Routes = otherSkills.filter(({ name }) => !Object.hasOwn(userDashboardGuides, name)).map(({ name, routes }) =>
+  `${name.replace(/^romify-/, '')}: ${Object.values(routes).join(', ')}`).join('\n');
+const m365Answers = `Overview: company, rights, event/form totals, CRM and example prompts. Staff scan in app.
+Setup: if done, summarize events, forms, connections and gaps. Else relay onboarding verbatim, no extra reads. Submit together; relay progress and results. Never retry or confirm for the user. Review removals and get approval for start-over.
+Lead review: identify show by dates/counts. Give totals, top companies and verified qualifying counts. Show up to ten: name, company, title, answers, scan time, delivery and returned links.
+Delivery: show sent, waiting, failed and why by destination. Get approval for exact leads/destination; verify delivery. If disconnected, compare Salesforce, HubSpot, supported automation, Zapier, Excel and Romify email.`;
 const m365BadgeKits = 'Badge kits: follow badge-scanning. Submit kit keys only to the setup tool. Save partial kits; complete kits make QR primary for this event.';
 const m365Instructions = [
   `Connection requests: call ${tools.principal}; report user, organization, role and permissions. If disconnected, direct sign-in through app settings. On sign-out or switch request only, explain all chats sharing this connection sign out, then call ${tools.signOut}. Stop using it; direct sign-in with the desired account. Never request credentials or sign in for the user.`,
-  `For other requests call ${tools.principal} first; reconnect with all four customer permissions if needed. ${offerFirst} If accepted, call ${tools.onboarding}. Otherwise read start from ${tools.guide} and use ${tools.finder}.`,
-  `Topics:\n${m365Routes}`, m365Answers, m365BadgeKits, 'Booking links: read meeting-scheduler. Check availability, approve inactive save, test without booking, then approve activation. Verify by event and rep.', dashboardContext,
+  `Otherwise call ${tools.principal}; reconnect with all four customer permissions if needed. Offer recommended setup once, except for booking links. If accepted, call ${tools.onboarding}. Else read start from ${tools.guide} and use ${tools.finder}.`,
+  `Topics:\n${m365Routes}`, m365Answers, m365BadgeKits, 'Booking links: read meeting-scheduler. Check availability, approve inactive save, test without booking, then approve activation. Verify by event and rep.',
+  `Event dashboards: read ${dashboardTopics}.\n\n${dashboardInstructions(dashboardStyles)}`,
+  'Users: read users-and-invitations; page through list_users summaries. Count by role/status; exclude deleted and marked support accounts by default. Label partial reads.',
+  'Teammate event history: resolve one user; page list_events by userId. Show past assignments, not attendance. For activity, count event captures filtered by capturer.',
   'Use Hub words and returned links. Hide secrets. Preview changes, get approval, apply and verify.',
 ].join('\n\n');
 
@@ -105,6 +111,8 @@ function skillFiles(target) {
     let sections;
     if (style) {
       sections = [dashboardStart, dashboardRoute, dashboardInstructions([style], target)];
+    } else if (Object.hasOwn(userDashboardGuides, skill.name)) {
+      sections = [dashboardStart, routeLines(skill), userDashboardGuides[skill.name]];
     } else if (skill.name === 'romify') {
       sections = [routing, routeLines(skill), conversation.trim(), capabilityOverview];
     } else if (skill.name === 'romify-onboarding') {
@@ -184,7 +192,7 @@ function packageContents(target, config) {
     ? `[Get help with Romify](${listingLinks.supportURL}).`
     : 'Support link: needs a value from Romify.';
   const geminiGuides = {
-    'dashboard-instructions.md': `# Romify event dashboards\n\n${dashboardStart}\n\n${dashboardContext}\n`,
+    'dashboard-instructions.md': `# Romify dashboards\n\n${dashboardStart}\n\n## Event results\n\n${dashboardContext}\n\n## Organization users\n\n${dashboards.users}\n\n## One teammate's event history\n\n${dashboards['user-history']}\n`,
     'sign-in-instructions.md': `# Manage your Romify connection\n\n${signIn}\n`,
   };
   const geminiGuidanceNote = '\nUse [dashboard instructions](dashboard-instructions.md) and [sign-in instructions](sign-in-instructions.md) in an app that supports custom instructions, or supply them in the conversation with the matching request. The connection settings alone do not install skills.\n';

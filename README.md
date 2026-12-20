@@ -198,12 +198,22 @@ profile Romify builds for the lead. Missing values are shown as Unknown.
 Snapshots use data read in the conversation. Ask to refresh one or choose a
 different event, event count or time period.
 
+### Users dashboard
+
+Ask “Build a dashboard of our Romify users.” The read-only snapshot shows
+teammate counts by role and account status, including active administrators.
+Ask for the roster to see names, roles and statuses.
+
+For an individual dashboard, ask “Show my Romify event history” or “Which
+events was Priya assigned to last year?” It shows past assignments and can
+verify the teammate’s capture activity separately on request.
+
 ### Developer checks for skill routing
 
 - `npm run smoke:mcp` checks both directions of topic coverage
   and prints a topic-by-skill matrix. The connection needs all four customer
   permissions for discovery, but the smoke test does not make changes.
-- `npm run eval:triggers` runs the 68-prompt corpus with the local Claude
+- `npm run eval:triggers` runs the routing prompt corpus with the local Claude
   package and prints per-skill precision and recall, including dashboard style
   selection and prompts that should stay with lead review, event setup or a
   non-Romify task. It requires a signed-in Claude Code session.
