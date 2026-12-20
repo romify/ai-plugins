@@ -2,7 +2,7 @@
 name: romify-meeting-scheduler
 description: "Use to set up, test, activate, deactivate, archive or restore a Romify meeting booking link (Calendly, HubSpot Meetings or Chili Piper), or check which personal or team link a rep gets at an event. Not for CRM connections or booking an appointment."
 metadata:
-  version: "0.1.23"
+  version: "0.1.24"
 ---
 
 First call romify_get_principal to check identity and permissions. Do not start first-time setup for a booking-link request.

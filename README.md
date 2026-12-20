@@ -201,8 +201,9 @@ different event, event count or time period.
 ### Users dashboard
 
 Ask “Build a dashboard of our Romify users.” The read-only snapshot shows
-teammate counts by role and account status, including active administrators.
-Ask for the roster to see names, roles and statuses.
+teammate counts by role and account status, including active administrators,
+plus average event assignments per teammate and a leaderboard by leads
+captured on completed events. Ask for the roster to see names, roles and statuses.
 
 For an individual dashboard, ask “Show my Romify event history” or “Which
 events was Priya assigned to last year?” It shows past assignments and can

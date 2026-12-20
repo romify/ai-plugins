@@ -55,8 +55,8 @@
     },
     {
       "name": "romify-dashboard-users",
-      "description": "Use for a Romify organization users dashboard, a teammate roster, or a breakdown of users by role, account status or invitation status. Not for inviting teammates, changing access, checking who is signed in, or ranking staff by event leads.",
-      "routes": {"Understanding user roles and invitation status":"users-and-invitations","Paging through organization users":"response-envelopes"}
+      "description": "Use for a Romify organization users dashboard, teammate roster, role or account status breakdown, average events per user, or leaderboard of top-performing teammates across events. Not for changing access, checking who is signed in, or one teammate's event history.",
+      "routes": {"Understanding user roles and invitation status":"users-and-invitations","Reading event assignments":"events","Counting leads by teammate":"captures-and-leads","Paging through dashboard results":"response-envelopes"}
     },
     {
       "name": "romify-dashboard-user-history",

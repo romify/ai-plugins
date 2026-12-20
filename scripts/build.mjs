@@ -100,7 +100,7 @@ const m365Instructions = [
   `Otherwise call ${tools.principal}; reconnect with all four customer permissions if needed. Offer recommended setup once, except for booking links. If accepted, call ${tools.onboarding}. Else read start from ${tools.guide} and use ${tools.finder}.`,
   `Topics:\n${m365Routes}`, m365Answers, m365BadgeKits, 'Booking links: read meeting-scheduler. Check availability, approve inactive save, test without booking, then approve activation. Verify by event and rep.',
   `Event dashboards: read ${dashboardTopics}.\n\n${dashboardInstructions(dashboardStyles)}`,
-  'Users: read users-and-invitations; page through list_users summaries. Count by role/status; exclude deleted and marked support accounts by default. Label partial reads.',
+  'Users: page list_users summaries; exclude deleted and marked support accounts by default. Count by role/status. On completed events, average assignments including zeros; rank by leads captured. Label partial reads.',
   'Teammate event history: resolve one user; page list_events by userId. Show past assignments, not attendance. For activity, count event captures filtered by capturer.',
   'Use Hub words and returned links. Hide secrets. Preview changes, get approval, apply and verify.',
 ].join('\n\n');
