@@ -66,7 +66,7 @@ You don't need to clone the repository or build anything. Choose the app you alr
 
 After connecting, start a new conversation and ask **“Who am I connected as in Romify?”** and **“List my events.”** Check that the company and events are yours. If you have an older `romify-dev` or `romify-test` installation, replace it with **Romify MCP** and reconnect.
 
-The checked-in marketplace packages currently point to a development Hub. For live events, use a Romify package or connector that your admin has configured for production.
+The checked-in marketplace packages connect to the production Romify Hub at `https://go.romify.io/mcp`.
 
 ### Claude desktop, Cowork, and web
 
@@ -89,14 +89,14 @@ Open **Plugins** in your workspace and install **Romify MCP** if your admin has 
 ### Gemini on the web
 
 1. Open [Connected Apps in Gemini on the web](https://gemini.google.com/apps), then under **Custom apps** choose **Add a custom app**. You don't need to download or upload a ZIP.
-2. Enter your Romify Hub's connection URL. For this repository's test Hub, use `https://test-hub.romify.io/mcp`. Select **Next** and follow the Romify sign-in prompts.
+2. Enter `https://go.romify.io/mcp`. Select **Next** and follow the Romify sign-in prompts.
 3. In a new Gemini chat, type `@`, select the Romify connection, and ask **“Who am I connected as in Romify?”** Then try **“List my events.”**
 
 Google's [custom app setup](https://support.google.com/gemini/answer/17209137?hl=en) currently requires an eligible personal Google account and is set up on the web, not in the Mac app. **Customize → Skills → Upload skill** doesn't connect to Romify. If you don't see **Custom apps**, use the prebuilt Gemini CLI extension below for the live connection and bundled skills.
 
 ### Gemini CLI
 
-Install from this repository in Terminal. No separate download or build is needed. The extension connects to the configured development Hub.
+Install from this repository in Terminal. No separate download or build is needed. The extension connects to the production Romify Hub.
 
 If you previously installed Romify from a ZIP, local folder, or the old `gemini-cli` branch, first run `gemini extensions uninstall romify` to replace that installation.
 
@@ -311,7 +311,7 @@ The Romify sign-in page grants delegated OAuth rights: `romify:read` for viewing
 
 ## Releasing to the directories
 
-**Production cutover.** Change only the `hub` value in [Hub configuration](config/environments.json) to `https://hub.romify.io`. Bump the [package version](package.json), then run `npm run build` and `npm run validate -- --offline`. Keep the plugin ID `romify` and the marketplace names unchanged. Users should sign in again when the connection moves to production.
+**Production cutover.** Make sure the `hub` value in [Hub configuration](config/environments.json) is `https://go.romify.io`. Bump the [package version](package.json), then run `npm run build` and `npm run validate -- --offline`. Keep the plugin ID `romify` and the marketplace names unchanged. Users should sign in again when the connection moves to production.
 
 **Listing inputs.** Set the verified publisher and public listing links in [submission configuration](config/submission.json). The publisher must match the portal's verified name in plain ASCII. The offline checks report any values still needed from Romify; they are not a replacement for the portals' own checks. Use approved brand artwork, not the placeholder images.
 

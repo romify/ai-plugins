@@ -10,7 +10,7 @@ const skillPath = 'skills/romify-sign-in/SKILL.md';
 for (const target of [...targets, 'chatgpt-hosted']) {
   test(`${target} routes sign-in and sign-out separately from workspace setup`, () => {
     const files = target === 'chatgpt-hosted'
-      ? hostedFiles(config, 'asdk_app_test')
+      ? hostedFiles({ ...config, hub: 'https://development.example' }, 'asdk_app_test')
       : packageFiles(target, config);
     const instructions = target === 'copilot-m365'
       ? JSON.parse(files['declarativeAgent.json']).instructions

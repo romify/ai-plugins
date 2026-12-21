@@ -2,7 +2,7 @@
 name: romify-dashboard-user-history
 description: "Use for one Romify user's event history: shows a named teammate or the signed-in user was assigned to, or their capture activity across shows. Not for organization-wide results, an event's whole team, or changing assignments."
 metadata:
-  version: "0.1.24"
+  version: "0.9.0"
 ---
 
 First call romify_get_principal to check identity, setup and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. Read start from romify_get_system_instructions and use romify_tool_map.

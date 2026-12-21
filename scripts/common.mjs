@@ -25,7 +25,7 @@ export const catalogs = {
 };
 export const scopes = ['romify:read', 'romify:write', 'romify:external', 'romify:account'];
 // Used for production checks, never to select the build's connection.
-export const productionHub = 'https://hub.romify.io';
+export const productionHub = 'https://go.romify.io';
 
 export function options(args, extra = {}, allowPositionals = false) {
   const { values, positionals } = parseArgs({

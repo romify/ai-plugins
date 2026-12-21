@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "romify": {
-      "url": "https://test-hub.romify.io/mcp"
+      "url": "https://go.romify.io/mcp"
     }
   }
 }
