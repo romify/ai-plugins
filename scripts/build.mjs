@@ -1,7 +1,6 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { strToU8, zipSync } from 'fflate';
-import { PNG } from 'pngjs';
 import {
   archivePath, archiveTargets, catalogs, catalogSource, conversation, entrypoint, guidance, json, marketName, meta, options,
   platforms, root, scopes, submission, targetDir, targets, version, write,
@@ -135,24 +134,10 @@ function skillFiles(target) {
   }));
 }
 
-function png(size, outline = false) {
-  const image = new PNG({ width: size, height: size });
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const i = (y * size + x) * 4;
-      const central = x >= size / 4 && x < size * 3 / 4 && y >= size / 4 && y < size * 3 / 4;
-      const border = central && Math.min(x - size / 4, y - size / 4, size * 3 / 4 - x - 1, size * 3 / 4 - y - 1) < size / 8;
-      image.data.set(outline ? [255, 255, 255, border ? 255 : 0] : central ? [255, 255, 255, 255] : [28, 75, 109, 255], i);
-    }
-  }
-  return PNG.sync.write(image);
-}
-
-const svg = `<svg xmlns="${platforms.svgNamespace}" width="500" height="500" viewBox="0 0 500 500" role="img" aria-label="Romify placeholder logo">
-  <rect width="500" height="500" rx="80" fill="#1c4b6d"/>
-  <path d="M155 140h100a85 85 0 0 1 24 167l75 57h-77l-70-55v55h-52zm52 52v65h48a33 33 0 0 0 0-65z" fill="white"/>
-</svg>\n`;
-const assetNote = 'The bundled artwork is a placeholder. Replace it with approved Romify brand artwork before publication.\n';
+const artwork = Object.fromEntries(await Promise.all(
+  ['icon-48.png', 'icon-192.png', 'icon-512.png', 'outline-32.png', 'logo.svg'].map(async (name) =>
+    [name, await readFile(join(root, 'shared/assets', name))]),
+));
 const codexManifest = '.codex-plugin/plugin.json';
 
 function codexFiles(files, config) {
@@ -220,7 +205,7 @@ function packageContents(target, config) {
           } },
         }),
         'README.md': `# ${displayName}\n\n${meta.long}\n\n${connectionHelp}\n\n${help}\n${starterList}`,
-        ...(openai ? { 'assets/icon.png': png(48), 'assets/logo.png': png(512), 'assets/README.md': assetNote }
+        ...(openai ? { 'assets/icon.png': artwork['icon-48.png'], 'assets/logo.png': artwork['icon-512.png'] }
           : { 'com.github.copilot/README.md': `This package uses the shared Romify skills and connection. There are no Copilot-only commands.\n${starterList}` }),
       };
     }
@@ -233,8 +218,7 @@ function packageContents(target, config) {
           privacyPolicyUrl: listingLinks.privacyPolicyURL,
         }),
         '.mcp.json': json({ mcpServers: { [name]: { type: 'http', url: mcp } } }),
-        'assets/icon.png': png(512),
-        'assets/README.md': assetNote,
+        'assets/icon.png': artwork['icon-512.png'],
         'README.md': `# ${displayName}\n\n${meta.long}\n\nThe plugin connects only to Romify at ${new URL(hub).hostname}. Sign in with your own Romify account. What you can see and do depends on your rights. Your assistant and Romify exchange event names, contact details, and lead form answers as needed to help with your request. You approve changes before they go through.\n\n${connectionHelp}\n\n${help}\n${starterList}\n## Install in Claude Code\n\n\`/plugin install ${name} --marketplace ${marketplaceRepository}\`\n`,
       };
     case 'gemini-cli':
@@ -252,7 +236,7 @@ function packageContents(target, config) {
           $schema: platforms.schemas['m365-app'], manifestVersion: '1.23', version, id: '${{TEAMS_APP_ID}}',
           developer: { name: meta.author, websiteUrl: hub, privacyUrl: privacy, termsOfUseUrl: terms },
           name: { short: displayName }, description: { short: 'Review event leads and follow up with Romify.', full: meta.long },
-          icons: { color: 'color.png', outline: 'outline.png' }, accentColor: '#1c4b6d',
+          icons: { color: 'color.png', outline: 'outline.png' }, accentColor: '#18273D',
           copilotAgents: { declarativeAgents: [{ id: 'romify', file: 'declarativeAgent.json' }] },
         }),
         'declarativeAgent.json': json({
@@ -266,8 +250,8 @@ function packageContents(target, config) {
           legal_info_url: terms, privacy_policy_url: privacy,
           runtimes: [{ type: 'RemoteMCPServer', auth: { type: 'OAuthPluginVault', reference_id: '${{ROMIFY_AUTH_CONFIG_ID}}' }, spec: { url: mcp } }],
         }),
-        'color.png': png(192), 'outline.png': png(32),
-        'README.md': `# ${displayName} for Microsoft 365 Copilot\n\n${assetNote}\nThis is an unprovisioned source package. Create the DCR auth configuration and provision the app in the selected tenant before packaging for sideload. Required Romify redirect: ${platforms.m365Redirect}\n`,
+        'color.png': artwork['icon-192.png'], 'outline.png': artwork['outline-32.png'],
+        'README.md': `# ${displayName} for Microsoft 365 Copilot\n\nThis is an unprovisioned source package. Create the DCR auth configuration and provision the app in the selected tenant before packaging for sideload. Required Romify redirect: ${platforms.m365Redirect}\n`,
       };
     case 'gemini-app': {
       const redirects = platforms.geminiAppRedirectOrigins.flatMap((origin) => [`${origin}/r/*`, `${origin}/a/*`]);
@@ -278,9 +262,9 @@ function packageContents(target, config) {
           privacy, terms, logo: './logo.svg',
         }),
         'registration.json': json({ serverUrl: mcp, authorizationMetadataUrl: `${hub}/.well-known/oauth-authorization-server/oauth`, redirectAllowlist: redirects }),
-        'logo.svg': svg,
+        'logo.svg': artwork['logo.svg'],
         'starter-prompts.md': starterList.trimStart(),
-        'README.md': `# ${displayName} for Gemini\n\n${meta.long}\n\n${assetNote}\n1. Sign in to the Connected Apps console with the account that owns the listing.\n2. Create a listing for **${displayName}** and enter the copy, legal links and square logo from this bundle.\n3. Set the connection URL to \`${mcp}\`. Use OAuth authorization code plus PKCE; prefer discovery and dynamic registration. Check that Google finds JSON metadata rather than an HTML fallback.\n4. Ask the Romify server team to allow these callback patterns:\n${redirects.map((url) => `   - \`${url}\``).join('\n')}\n5. Test linking, return to the app later to check persistent sign-in, then submit the listing for review. Do not publish a development listing.\n${geminiGuidanceNote}`,
+        'README.md': `# ${displayName} for Gemini\n\n${meta.long}\n\n1. Sign in to the Connected Apps console with the account that owns the listing.\n2. Create a listing for **${displayName}** and enter the copy, legal links and square logo from this bundle.\n3. Set the connection URL to \`${mcp}\`. Use OAuth authorization code plus PKCE; prefer discovery and dynamic registration. Check that Google finds JSON metadata rather than an HTML fallback.\n4. Ask the Romify server team to allow these callback patterns:\n${redirects.map((url) => `   - \`${url}\``).join('\n')}\n5. Test linking, return to the app later to check persistent sign-in, then submit the listing for review. Do not publish a development listing.\n${geminiGuidanceNote}`,
       };
     }
     case 'gemini-enterprise':
@@ -324,6 +308,11 @@ export async function build(config, selected = targets) {
   for (const target of selected) {
     const dir = targetDir(target);
     const files = packageFiles(target, config);
+    if (target === 'openai' || target === 'claude') {
+      // Remove the retired artwork notes without touching other build outputs.
+      await Promise.all([dir, join(root, catalogSource(target))].map((packageDir) =>
+        rm(join(packageDir, 'assets/README.md'), { force: true })));
+    }
     await Promise.all(Object.entries(files).map(([path, contents]) => write(join(dir, path), contents)));
     if (archiveTargets.includes(target)) {
       await write(archivePath(config, target), archive(files));

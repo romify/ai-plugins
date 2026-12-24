@@ -307,13 +307,13 @@ Use an account on the configured Romify Hub. Use a Romify administrator for setu
 
 ### Developer authentication notes
 
-The Romify sign-in page grants delegated OAuth rights: `romify:read` for viewing, `romify:write` for changes, `romify:external` for leads and external systems, and `romify:account` for account tasks. The selected client's consent and Romify's role checks determine what is available. Request all four customer scopes. Romify requests all four at consent when a client omits the scope parameter. The smoke test uses all four and makes no changes. Plugin packages must never include staff permissions, passwords, client secrets or user tokens. Replace placeholder artwork before public submission.
+The Romify sign-in page grants delegated OAuth rights: `romify:read` for viewing, `romify:write` for changes, `romify:external` for leads and external systems, and `romify:account` for account tasks. The selected client's consent and Romify's role checks determine what is available. Request all four customer scopes. Romify requests all four at consent when a client omits the scope parameter. The smoke test uses all four and makes no changes. Plugin packages must never include staff permissions, passwords, client secrets or user tokens.
 
 ## Releasing to the directories
 
 **Production cutover.** Make sure the `hub` value in [Hub configuration](config/environments.json) is `https://go.romify.io`. Bump the [package version](package.json), then run `npm run build` and `npm run validate -- --offline`. Keep the plugin ID `romify` and the marketplace names unchanged. Users should sign in again when the connection moves to production.
 
-**Listing inputs.** Set the verified publisher and public listing links in [submission configuration](config/submission.json). The publisher must match the portal's verified name in plain ASCII. The offline checks report any values still needed from Romify; they are not a replacement for the portals' own checks. Use approved brand artwork, not the placeholder images.
+**Listing inputs.** Set the verified publisher and public listing links in [submission configuration](config/submission.json). The publisher must match the portal's verified name in plain ASCII. The offline checks report any values still needed from Romify; they are not a replacement for the portals' own checks. Use the bundled Romify GO! artwork for public listings.
 
 **Claude**
 

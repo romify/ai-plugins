@@ -95,6 +95,7 @@ export function checkText(contents, label, config, target) {
   for (const [key, value] of Object.entries(submission)) if (key.endsWith('URL')) allowed.add(value);
   if (target === 'gemini-app') {
     allowed.add(platforms.svgNamespace);
+    allowed.add('http://c2pa.org/manifest');
     for (const origin of platforms.geminiAppRedirectOrigins) for (const route of ['r', 'a']) allowed.add(`${origin}/${route}/*`);
   }
   if (target === 'gemini-enterprise') allowed.add(platforms.geminiEnterpriseRedirect);

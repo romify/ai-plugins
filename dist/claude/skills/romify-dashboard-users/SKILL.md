@@ -2,7 +2,7 @@
 name: romify-dashboard-users
 description: "Use for a Romify organization users dashboard, teammate roster, role or account status breakdown, average events per user, or leaderboard of top-performing teammates across events. Not for changing access, checking who is signed in, or one teammate's event history."
 metadata:
-  version: "0.9.0"
+  version: "0.9.1"
 ---
 
 First call romify_get_principal to check identity, setup and permissions. If disconnected or under-scoped, reconnect with all four customer permissions. Read start from romify_get_system_instructions and use romify_tool_map.
